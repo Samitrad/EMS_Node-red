@@ -1,0 +1,5041 @@
+[
+    {
+        "id": "54e5bebbac76a86d",
+        "type": "tab",
+        "label": "Export to EDL",
+        "disabled": true,
+        "info": ""
+    },
+    {
+        "id": "c4951c04af9aae76",
+        "type": "function",
+        "z": "54e5bebbac76a86d",
+        "name": "Read state",
+        "func": "const snap = global.get(\"last_command\") || {};\nmsg.payload = snap; \nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 210,
+        "y": 200,
+        "wires": [
+            [
+                "bad5774e836e06b5"
+            ]
+        ]
+    },
+    {
+        "id": "bad5774e836e06b5",
+        "type": "switch",
+        "z": "54e5bebbac76a86d",
+        "name": "All possible states to run",
+        "property": "payload.State",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "Export",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "Charge+Export",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 290,
+        "y": 100,
+        "wires": [
+            [
+                "cce8a61918eb2b75",
+                "8da624f2813e0e34"
+            ],
+            [
+                "cce8a61918eb2b75",
+                "27fe7bd83c8aeb21"
+            ]
+        ]
+    },
+    {
+        "id": "cce8a61918eb2b75",
+        "type": "function",
+        "z": "54e5bebbac76a86d",
+        "name": "Export command",
+        "func": "const set = (msg.payload && msg.payload.Set) ? msg.payload.Set : {};\nmsg.topic = \"cmd/grid\";\nmsg.payload = {\n  Export_kW: Number(set.Export_kW) || 0\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 570,
+        "y": 100,
+        "wires": [
+            [
+                "b70489b618550a91"
+            ]
+        ]
+    },
+    {
+        "id": "b70489b618550a91",
+        "type": "switch",
+        "z": "54e5bebbac76a86d",
+        "name": "Filter: Export_kW > 0",
+        "property": "payload.Export_kW",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 860,
+        "y": 100,
+        "wires": [
+            [
+                "b7f753f16e9f7d6c",
+                "e17c476eb2f692bf"
+            ]
+        ]
+    },
+    {
+        "id": "b7f753f16e9f7d6c",
+        "type": "rbe",
+        "z": "54e5bebbac76a86d",
+        "name": "filter",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload.Export_kW",
+        "topi": "topic",
+        "x": 1050,
+        "y": 100,
+        "wires": [
+            [
+                "57f0420890f80766"
+            ]
+        ]
+    },
+    {
+        "id": "57f0420890f80766",
+        "type": "debug",
+        "z": "54e5bebbac76a86d",
+        "name": "debug 7",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1160,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "934d8d3ee49f5f50",
+        "type": "inject",
+        "z": "54e5bebbac76a86d",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 170,
+        "y": 300,
+        "wires": [
+            [
+                "c4951c04af9aae76"
+            ]
+        ]
+    },
+    {
+        "id": "8da624f2813e0e34",
+        "type": "debug",
+        "z": "54e5bebbac76a86d",
+        "name": "debug 13",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 460,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "27fe7bd83c8aeb21",
+        "type": "debug",
+        "z": "54e5bebbac76a86d",
+        "name": "debug 14",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 450,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "e17c476eb2f692bf",
+        "type": "debug",
+        "z": "54e5bebbac76a86d",
+        "name": "Export KW?",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1000,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "7380503bf2798fe2",
+        "type": "tab",
+        "label": "Curtail PV",
+        "disabled": true,
+        "info": "Runs only when global.last_command.State == CurtailPV (or 'Curtail PV'). Applies PV curtail/limit command based on global.last_command.Set."
+    },
+    {
+        "id": "b3080c939611bd87",
+        "type": "function",
+        "z": "7380503bf2798fe2",
+        "name": "Read state",
+        "func": "const snap = global.get('last_command') || {}; msg.payload = snap; return msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 180,
+        "wires": [
+            [
+                "ced53006f9c2a7ad",
+                "ab66a79fa9c2c289"
+            ]
+        ]
+    },
+    {
+        "id": "ced53006f9c2a7ad",
+        "type": "switch",
+        "z": "7380503bf2798fe2",
+        "name": "Run only in Curtail PV state",
+        "property": "payload.State",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "Curtail_PV",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "Charge+Curtail",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 600,
+        "y": 220,
+        "wires": [
+            [
+                "3bb34b9d836abcf9",
+                "c35a96998034fc57"
+            ],
+            [
+                "3bb34b9d836abcf9",
+                "c35a96998034fc57"
+            ]
+        ]
+    },
+    {
+        "id": "3bb34b9d836abcf9",
+        "type": "function",
+        "z": "7380503bf2798fe2",
+        "name": "Curtail PV function",
+        "func": "const snap = global.get(\"last_command\") || {};\nconst set  = snap.Set || {};\n\nif (set.PV_limit_kW === null || set.PV_limit_kW === undefined || set.PV_limit_kW === \"\") {\n    return null; // no output\n}\n\nlet pv_limit_kW = Number(set.PV_limit_kW);\nif (!isFinite(pv_limit_kW)) return null;\n\nif (pv_limit_kW < 0) pv_limit_kW = 0;\n\n\nmsg.topic = \"cmd/pv\";\nmsg.payload = {\n    PV_limit_kW: pv_limit_kW,\n    State: snap.State\n};\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 220,
+        "wires": [
+            [
+                "829d7069150edef8",
+                "c40a8c6dfdb1ced5"
+            ]
+        ]
+    },
+    {
+        "id": "829d7069150edef8",
+        "type": "rbe",
+        "z": "7380503bf2798fe2",
+        "name": "filter (only changes)",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload.PV_limit_kW",
+        "topi": "topic",
+        "x": 1170,
+        "y": 220,
+        "wires": [
+            [
+                "714fbeab8fdb85e8",
+                "4a4746f1a7c0acb2"
+            ]
+        ]
+    },
+    {
+        "id": "714fbeab8fdb85e8",
+        "type": "debug",
+        "z": "7380503bf2798fe2",
+        "name": "CURTAIL PV CMD",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.PV_limit_kW",
+        "statusType": "msg",
+        "x": 1430,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "287e8758260cb2d4",
+        "type": "inject",
+        "z": "7380503bf2798fe2",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 330,
+        "y": 280,
+        "wires": [
+            [
+                "b3080c939611bd87"
+            ]
+        ]
+    },
+    {
+        "id": "c35a96998034fc57",
+        "type": "debug",
+        "z": "7380503bf2798fe2",
+        "name": "debug 18",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 770,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "c40a8c6dfdb1ced5",
+        "type": "debug",
+        "z": "7380503bf2798fe2",
+        "name": "debug 19",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1070,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "ab66a79fa9c2c289",
+        "type": "debug",
+        "z": "7380503bf2798fe2",
+        "name": "debug 27",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 570,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "4a4746f1a7c0acb2",
+        "type": "function",
+        "z": "7380503bf2798fe2",
+        "name": "function 8",
+        "func": "// Expect: msg.payload.PV_limit_kW\nconst pv_limit_kW_raw = Number(msg.payload?.PV_limit_kW);\n\nif (!isFinite(pv_limit_kW_raw) || pv_limit_kW_raw < 0) {\n    node.status({ fill: \"grey\", shape: \"ring\", text: `No PV limit (${pv_limit_kW_raw})` });\n    return null;\n}\n\n// Read inverter rated PV power\nconst pv_rated_kW = Number(global.get(\"pv_rated_kW\"));\nif (!isFinite(pv_rated_kW) || pv_rated_kW <= 0) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"Missing global pv_rated_kW\" });\n    return null;\n}\n\n// Convert kW -> %\nlet pct = Math.round((pv_limit_kW_raw / pv_rated_kW) * 100);\n\n// Clamp 0..100\npct = Math.max(0, Math.min(100, pct));\n\n// GoodWe RTU settings\nconst GOODWE_ID = 247;\n\n// Put the real GoodWe PV curtailment register here after confirming it\nconst GOODWE_ADDR = Number(global.get(\"goodwe_curtail_addr\"));\n\nif (!Number.isInteger(GOODWE_ADDR) || GOODWE_ADDR <= 0) {\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: \"Missing GoodWe curtail address\"\n    });\n\n    node.warn(\"GoodWe curtail address not set. Set global.goodwe_curtail_addr first.\");\n    return null;\n}\n\nmsg.payload = {\n    value: pct,\n    fc: 6,\n    unitid: GOODWE_ID,\n    address: GOODWE_ADDR,\n    quantity: 1\n};\n\nnode.warn({\n    msg: \"GOODWE CURTAIL COMMAND\",\n    pv_limit_kW: pv_limit_kW_raw,\n    pv_rated_kW,\n    pct\n});\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: `Curtail ${pv_limit_kW_raw} kW -> ${pct}%`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1350,
+        "y": 340,
+        "wires": [
+            [
+                "ac0414544cf1d5d2"
+            ]
+        ]
+    },
+    {
+        "id": "ac0414544cf1d5d2",
+        "type": "modbus-flex-write",
+        "z": "7380503bf2798fe2",
+        "name": "",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "server": "98073aa25f85bdb0",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1590,
+        "y": 340,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "ab93614ee52da319",
+        "type": "tab",
+        "label": "Charge Battery",
+        "disabled": true,
+        "info": ""
+    },
+    {
+        "id": "f95b0faa90624bde",
+        "type": "function",
+        "z": "ab93614ee52da319",
+        "name": "Read state",
+        "func": "\nconst snap = global.get(\"last_command\") || {};\nmsg.payload = snap; \nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 130,
+        "y": 120,
+        "wires": [
+            [
+                "09e9ac55c782da67",
+                "571235b07cda74c2"
+            ]
+        ]
+    },
+    {
+        "id": "09e9ac55c782da67",
+        "type": "switch",
+        "z": "ab93614ee52da319",
+        "name": "All states possible to run",
+        "property": "payload.State",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "Charge",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "Charge+Export",
+                "vt": "str"
+            },
+            {
+                "t": "eq",
+                "v": "Generator+Charge",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 3,
+        "x": 330,
+        "y": 120,
+        "wires": [
+            [
+                "10db7bd871030481",
+                "60c6cf7de3a3f87f"
+            ],
+            [
+                "10db7bd871030481",
+                "ae371459377c060d"
+            ],
+            [
+                "10db7bd871030481",
+                "5ec31dcbb33c7518"
+            ]
+        ]
+    },
+    {
+        "id": "10db7bd871030481",
+        "type": "function",
+        "z": "ab93614ee52da319",
+        "name": "Build Battery Charge command",
+        "func": "const set = (msg.payload && msg.payload.Set) ? msg.payload.Set : {};\nmsg.topic = \"cmd/battery\";\nmsg.payload = {\n  Batt_kW: Number(set.Batt_kW) || 0,\n  State: msg.payload.State\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 630,
+        "y": 120,
+        "wires": [
+            [
+                "c8d13e8ab46c9e4a"
+            ]
+        ]
+    },
+    {
+        "id": "c8d13e8ab46c9e4a",
+        "type": "switch",
+        "z": "ab93614ee52da319",
+        "name": " Batt_kW > 0",
+        "property": "payload.Batt_kW",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 850,
+        "y": 120,
+        "wires": [
+            [
+                "21e43f295785ce6b",
+                "dd6e49341fa41c3c"
+            ]
+        ]
+    },
+    {
+        "id": "21e43f295785ce6b",
+        "type": "rbe",
+        "z": "ab93614ee52da319",
+        "name": "filter",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload.Batt_kW",
+        "topi": "topic",
+        "x": 1030,
+        "y": 120,
+        "wires": [
+            [
+                "19a5b3d590132d63",
+                "7bb8e78b3b8a613c"
+            ]
+        ]
+    },
+    {
+        "id": "19a5b3d590132d63",
+        "type": "debug",
+        "z": "ab93614ee52da319",
+        "name": "Charge battery",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1180,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "f0fc8e038490c519",
+        "type": "inject",
+        "z": "ab93614ee52da319",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 90,
+        "y": 200,
+        "wires": [
+            [
+                "f95b0faa90624bde"
+            ]
+        ]
+    },
+    {
+        "id": "571235b07cda74c2",
+        "type": "debug",
+        "z": "ab93614ee52da319",
+        "name": "Read batt state",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 320,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "60c6cf7de3a3f87f",
+        "type": "debug",
+        "z": "ab93614ee52da319",
+        "name": "debug 6",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 580,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "ae371459377c060d",
+        "type": "debug",
+        "z": "ab93614ee52da319",
+        "name": "debug 10",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "5ec31dcbb33c7518",
+        "type": "debug",
+        "z": "ab93614ee52da319",
+        "name": "debug 12",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 480,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "dd6e49341fa41c3c",
+        "type": "debug",
+        "z": "ab93614ee52da319",
+        "name": "Batt_KW?",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1050,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "7bb8e78b3b8a613c",
+        "type": "function",
+        "z": "ab93614ee52da319",
+        "name": "function 1",
+        "func": "const Batt_kW_raw = Number(msg.payload?.Batt_kW);\n\nif (!isFinite(Batt_kW_raw) || Batt_kW_raw <= 0) {\n    node.status({ fill: \"grey\", shape: \"ring\", text: `No charge (${Batt_kW_raw})` });\n    return null;\n}\n\nconst chargeW = Math.round(Batt_kW_raw * 1000);\n\n// Register 37 = signed int16\n// Positive = charge\nconst signed = chargeW;\n\n// Encode to Modbus uint16\nconst modbusValue = signed < 0 ? 65536 + signed : signed;\n\nconst VEBUS_ID = 227;\n\nmsg.payload = {\n    value: modbusValue,\n    fc: 6,\n    unitid: VEBUS_ID,\n    address: 37,\n    quantity: 1\n};\n\nnode.warn({\n    msg: \"CHARGE COMMAND\",\n    charge_W: chargeW,\n    signed,\n    modbus_value: modbusValue\n});\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: `Charge ${chargeW} W`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1210,
+        "y": 100,
+        "wires": [
+            [
+                "01404eed15ffdf91"
+            ]
+        ]
+    },
+    {
+        "id": "8e400699a59d7288",
+        "type": "debug",
+        "z": "ab93614ee52da319",
+        "name": "debug 30",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1510,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "14e525c61b75474e",
+        "type": "debug",
+        "z": "ab93614ee52da319",
+        "name": "debug 31",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1510,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "01404eed15ffdf91",
+        "type": "modbus-flex-write",
+        "z": "ab93614ee52da319",
+        "name": "Write Cerbo",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "server": "9f398c0c56c93f31",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1310,
+        "y": 160,
+        "wires": [
+            [
+                "8e400699a59d7288"
+            ],
+            [
+                "14e525c61b75474e"
+            ]
+        ]
+    },
+    {
+        "id": "25f5c56121b0e3a7",
+        "type": "tab",
+        "label": "Discharge Battery",
+        "disabled": true,
+        "info": "Runs only when global.last_command.State == Discharge. Discharges until SoC <= 20%."
+    },
+    {
+        "id": "3f0cdf588cf60b2a",
+        "type": "switch",
+        "z": "25f5c56121b0e3a7",
+        "name": "Run only in Discharge state",
+        "property": "payload.State",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "Discharge",
+                "vt": "str"
+            }
+        ],
+        "repair": false,
+        "outputs": 1,
+        "x": 440,
+        "y": 200,
+        "wires": [
+            [
+                "731a13c6c7338c6b",
+                "8c286294ee2821bc"
+            ]
+        ]
+    },
+    {
+        "id": "731a13c6c7338c6b",
+        "type": "function",
+        "z": "25f5c56121b0e3a7",
+        "name": "Calculate Batt_Kw",
+        "func": "const telemetry = global.get('telemetry');\nconst limits = global.get('limits');\n\n//default values\nlet soc = 0;\nlet minSOC = 20;\nlet pv_kW = 0;\nlet load_kW = 0;\nlet disMax_kW = 0;\n\n// get values if available\nif (telemetry && telemetry.Batt) {\n    soc = Number(telemetry.Batt.SoC_pct) || 0;\n    disMax_kW = Number(telemetry.Batt.kW_dis_max) || 0;\n}\n\nif (telemetry && telemetry.PV) {\n    pv_kW = Number(telemetry.PV.kW_avail) || 0;\n}\n\nif (telemetry && telemetry.Load) {\n    load_kW = Number(telemetry.Load.kW) || 0;\n}\n\n// get limits\nif (limits && limits.batt_dis_min_soc_pct !== undefined) {\n    minSOC = Number(limits.batt_dis_min_soc_pct);\n}\n\n// calculate deficit \nlet deficit_kW = load_kW - pv_kW;\nif (deficit_kW < 0) {\n    deficit_kW = 0;\n}\n\n//default to do nothing\nlet batt_kW_cmd = 0;\n\n\nif (soc > minSOC) {\n    let dis_kW = deficit_kW;\n\n    if (dis_kW > disMax_kW) {\n        dis_kW = disMax_kW;\n    }\n\n    if (dis_kW > 0) {\n        batt_kW_cmd = -dis_kW;\n    }\n}\n\n\nmsg.payload = {\n    Batt_kW: batt_kW_cmd,\n    soc: soc,\n    minSOC: minSOC\n};\n\nmsg.topic = \"cmd/battery\";\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 710,
+        "y": 200,
+        "wires": [
+            [
+                "11ea0cbd080e13b2",
+                "ea0766f62171b6ba"
+            ]
+        ]
+    },
+    {
+        "id": "2dbc5026f310af42",
+        "type": "debug",
+        "z": "25f5c56121b0e3a7",
+        "name": "Discharge output",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1190,
+        "y": 360,
+        "wires": []
+    },
+    {
+        "id": "87e547073f809a36",
+        "type": "function",
+        "z": "25f5c56121b0e3a7",
+        "name": "Read state",
+        "func": "const snap = global.get(\"last_command\");\n\nif (!snap) {\n    node.warn(\"No last_command in global context\");\n    return null;\n}\n\n// clone it so you don't accidentally mutate global\nconst data = { ...snap };\n\n// add debug info\ndata._read_ts = new Date().toISOString();\n\nmsg.payload = data;\n\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 180,
+        "y": 200,
+        "wires": [
+            [
+                "3f0cdf588cf60b2a",
+                "c1af400b08ed1485"
+            ]
+        ]
+    },
+    {
+        "id": "11ea0cbd080e13b2",
+        "type": "switch",
+        "z": "25f5c56121b0e3a7",
+        "name": "Filter: Batt_kW < 0 (discharge)",
+        "property": "payload.Batt_kW",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lt",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 1030,
+        "y": 200,
+        "wires": [
+            [
+                "6ebedd0aaae60ae4",
+                "2dbc5026f310af42",
+                "50ee440a24359271",
+                "894e5b311a83e134"
+            ]
+        ]
+    },
+    {
+        "id": "770cee97c445b734",
+        "type": "inject",
+        "z": "25f5c56121b0e3a7",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 260,
+        "wires": [
+            [
+                "87e547073f809a36"
+            ]
+        ]
+    },
+    {
+        "id": "6ebedd0aaae60ae4",
+        "type": "debug",
+        "z": "25f5c56121b0e3a7",
+        "name": "debug 15",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1110,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "ea0766f62171b6ba",
+        "type": "debug",
+        "z": "25f5c56121b0e3a7",
+        "name": "debug 16",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 910,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "8c286294ee2821bc",
+        "type": "debug",
+        "z": "25f5c56121b0e3a7",
+        "name": "debug 17",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 630,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "894e5b311a83e134",
+        "type": "function",
+        "z": "25f5c56121b0e3a7",
+        "name": "cerbo example",
+        "func": "const Batt_kW_raw = Number(msg.payload?.Batt_kW);\n\nif (!isFinite(Batt_kW_raw) || Batt_kW_raw >= 0) {\n    node.status({ fill: \"grey\", shape: \"ring\", text: \"No discharge\" });\n    return null;\n}\n\n// Convert kW ? W\nconst dischargeW = Math.round(Math.abs(Batt_kW_raw) * 1000);\n\n// Register 37 is signed int16 ? encode negative properly\nconst signed = -dischargeW;\nconst modbusValue = signed < 0 ? 65536 + signed : signed;\n\n// ? VE.Bus unit-id you found\nconst VEBUS_ID = 227;\n\nmsg.payload = {\n    value: modbusValue,\n    fc: 6,\n    unitid: VEBUS_ID,\n    address: 37,\n    quantity: 1\n};\n\n/*node.warn({\n    msg: \"Writing discharge setpoint\",\n    unitid: VEBUS_ID,\n    signed_W: signed,\n    modbus_value: modbusValue\n});\n\nnode.status({\n    fill: \"blue\",\n    shape: \"dot\",\n    text: `Discharge ${dischargeW} W`\n});*/\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1490,
+        "y": 160,
+        "wires": [
+            [
+                "5ab3ac23aab0c110",
+                "fe82523f0185b926"
+            ]
+        ]
+    },
+    {
+        "id": "72d5f2f4fa9ffd6f",
+        "type": "debug",
+        "z": "25f5c56121b0e3a7",
+        "name": "debug 32",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1770,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "9e4ef0f545130c16",
+        "type": "debug",
+        "z": "25f5c56121b0e3a7",
+        "name": "debug 33",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1780,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "c1af400b08ed1485",
+        "type": "debug",
+        "z": "25f5c56121b0e3a7",
+        "name": "debug 35",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 390,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "fe82523f0185b926",
+        "type": "debug",
+        "z": "25f5c56121b0e3a7",
+        "name": "debug 38",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1710,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "50ee440a24359271",
+        "type": "rbe",
+        "z": "25f5c56121b0e3a7",
+        "name": "",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload",
+        "topi": "topic",
+        "x": 1260,
+        "y": 240,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "5ab3ac23aab0c110",
+        "type": "modbus-flex-write",
+        "z": "25f5c56121b0e3a7",
+        "name": "Write Cerbo",
+        "showStatusActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "server": "f0be5ade71c9d71a",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1570,
+        "y": 260,
+        "wires": [
+            [
+                "72d5f2f4fa9ffd6f"
+            ],
+            [
+                "9e4ef0f545130c16"
+            ]
+        ]
+    },
+    {
+        "id": "94e73ea6f32fd342",
+        "type": "tab",
+        "label": "Gen on",
+        "disabled": true,
+        "info": ""
+    },
+    {
+        "id": "e0eb611df724c752",
+        "type": "function",
+        "z": "94e73ea6f32fd342",
+        "name": "Read state",
+        "func": "// reads the last state set\nconst snap = global.get(\"last_command\") || {};\nmsg.payload = snap;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 90,
+        "y": 140,
+        "wires": [
+            [
+                "18b16d03a35fa55d",
+                "33a6e1a1412a290d"
+            ]
+        ]
+    },
+    {
+        "id": "18b16d03a35fa55d",
+        "type": "switch",
+        "z": "94e73ea6f32fd342",
+        "name": "Generator+Charge ?",
+        "property": "payload.State",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "Generator+Charge",
+                "vt": "str"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 330,
+        "y": 140,
+        "wires": [
+            [
+                "c38c54a480a3d7e5",
+                "22441307334d3602"
+            ],
+            [
+                "f12e480fb2595d1d"
+            ]
+        ]
+    },
+    {
+        "id": "c38c54a480a3d7e5",
+        "type": "function",
+        "z": "94e73ea6f32fd342",
+        "name": "Start gen at rated + charge",
+        "func": "const set = (msg.payload && msg.payload.Set) ? msg.payload.Set : {};\nconst tgt = Number(set.Gen_kW_target) || 0;\nif (!set.Gen_on || tgt <= 0) return null;\nmsg.topic = \"cmd/generator\";\nmsg.payload = {\n  Gen_on: true,\n  Gen_kW_target: tgt,\n  Mode: \"Gen_On_RatedCharge\"\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 600,
+        "y": 80,
+        "wires": [
+            [
+                "24bb20f8c2030bfe",
+                "2e46070a28bbd6f0"
+            ]
+        ]
+    },
+    {
+        "id": "f12e480fb2595d1d",
+        "type": "function",
+        "z": "94e73ea6f32fd342",
+        "name": "Generator Off",
+        "func": "msg.topic = \"cmd/generator\";\nmsg.payload = {\n  Gen_on: false,\n  \n};\nreturn null;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 560,
+        "y": 200,
+        "wires": [
+            [
+                "acf3e3ebf4766c54",
+                "b12fc8fac143b7e0"
+            ]
+        ]
+    },
+    {
+        "id": "24bb20f8c2030bfe",
+        "type": "rbe",
+        "z": "94e73ea6f32fd342",
+        "name": "filter",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload.Gen_kW_target",
+        "topi": "topic",
+        "x": 830,
+        "y": 100,
+        "wires": [
+            [
+                "5c4ed9a06724294b"
+            ]
+        ]
+    },
+    {
+        "id": "2e46070a28bbd6f0",
+        "type": "debug",
+        "z": "94e73ea6f32fd342",
+        "name": "debug rated",
+        "active": true,
+        "tosidebar": true,
+        "complete": "false",
+        "x": 840,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "22441307334d3602",
+        "type": "debug",
+        "z": "94e73ea6f32fd342",
+        "name": "debug in gen state",
+        "active": true,
+        "tosidebar": true,
+        "complete": "false",
+        "x": 520,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "acf3e3ebf4766c54",
+        "type": "debug",
+        "z": "94e73ea6f32fd342",
+        "name": "debug gen off",
+        "active": true,
+        "tosidebar": true,
+        "complete": "false",
+        "x": 840,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "fd6bddaea5224258",
+        "type": "inject",
+        "z": "94e73ea6f32fd342",
+        "name": "",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "once": true,
+        "onceDelay": 0.1,
+        "payloadType": "date",
+        "x": 110,
+        "y": 260,
+        "wires": [
+            [
+                "e0eb611df724c752"
+            ]
+        ]
+    },
+    {
+        "id": "b12fc8fac143b7e0",
+        "type": "debug",
+        "z": "94e73ea6f32fd342",
+        "name": "gen node added here",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 860,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "5c4ed9a06724294b",
+        "type": "debug",
+        "z": "94e73ea6f32fd342",
+        "name": "gen node added here",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "33a6e1a1412a290d",
+        "type": "debug",
+        "z": "94e73ea6f32fd342",
+        "name": "debug 37",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 210,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "a0e56669103f87bd",
+        "type": "tab",
+        "label": "UseEDL",
+        "disabled": true,
+        "info": "",
+        "env": []
+    },
+    {
+        "id": "10e6fc71455db4d5",
+        "type": "inject",
+        "z": "a0e56669103f87bd",
+        "name": "tick",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 50,
+        "y": 160,
+        "wires": [
+            [
+                "33ca375442aa212c"
+            ]
+        ]
+    },
+    {
+        "id": "33ca375442aa212c",
+        "type": "function",
+        "z": "a0e56669103f87bd",
+        "name": "Read state",
+        "func": "const snap = global.get(\"last_command\") || {};\nmsg.payload = snap;\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 240,
+        "y": 100,
+        "wires": [
+            [
+                "e0d4dbd4b65b92ce",
+                "069ab62595d674c1"
+            ]
+        ]
+    },
+    {
+        "id": "e0d4dbd4b65b92ce",
+        "type": "switch",
+        "z": "a0e56669103f87bd",
+        "name": "Run only when state is UseEDL",
+        "property": "payload.State",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "UseEDL",
+                "vt": "str"
+            },
+            {
+                "t": "neq",
+                "v": "UseEDL",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 520,
+        "y": 100,
+        "wires": [
+            [
+                "0c331883369466bb",
+                "e2721221e2bbc82c"
+            ],
+            [
+                "9e7c50042be06d11"
+            ]
+        ]
+    },
+    {
+        "id": "e2721221e2bbc82c",
+        "type": "debug",
+        "z": "a0e56669103f87bd",
+        "name": "UseEDL state seen",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 570,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "0c331883369466bb",
+        "type": "function",
+        "z": "a0e56669103f87bd",
+        "name": "Build Grid/Import command",
+        "func": "const set = (msg.payload && msg.payload.Set) ? msg.payload.Set : {};\nmsg.topic = \"cmd/grid\";\n// Export_kW > 0 => export, Export_kW < 0 => import\nmsg.payload = {\n  Export_kW: Number(set.Export_kW) || 0\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 100,
+        "wires": [
+            [
+                "421102ec5623ca18"
+            ]
+        ]
+    },
+    {
+        "id": "421102ec5623ca18",
+        "type": "switch",
+        "z": "a0e56669103f87bd",
+        "name": "Filter: Export_kW < 0 (Import)",
+        "property": "payload.Export_kW",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "lt",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 1070,
+        "y": 100,
+        "wires": [
+            [
+                "5ee927cb05aacf6d",
+                "538b659c021b1b53"
+            ]
+        ]
+    },
+    {
+        "id": "538b659c021b1b53",
+        "type": "debug",
+        "z": "a0e56669103f87bd",
+        "name": "Import kW?",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1110,
+        "y": 20,
+        "wires": []
+    },
+    {
+        "id": "5ee927cb05aacf6d",
+        "type": "rbe",
+        "z": "a0e56669103f87bd",
+        "name": "filter",
+        "func": "rbe",
+        "gap": "",
+        "start": "",
+        "inout": "out",
+        "septopics": true,
+        "property": "payload.Export_kW",
+        "topi": "topic",
+        "x": 1310,
+        "y": 100,
+        "wires": [
+            [
+                "78228eda996aa69b"
+            ]
+        ]
+    },
+    {
+        "id": "78228eda996aa69b",
+        "type": "debug",
+        "z": "a0e56669103f87bd",
+        "name": "switch node added here",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1510,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "9e7c50042be06d11",
+        "type": "function",
+        "z": "a0e56669103f87bd",
+        "name": "Disconnect EDL",
+        "func": "\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 730,
+        "y": 220,
+        "wires": [
+            [
+                "98fafdf55f038621"
+            ]
+        ]
+    },
+    {
+        "id": "98fafdf55f038621",
+        "type": "debug",
+        "z": "a0e56669103f87bd",
+        "name": "switch node added here",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 980,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "069ab62595d674c1",
+        "type": "debug",
+        "z": "a0e56669103f87bd",
+        "name": "debug 36",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 390,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "ebf96ee2a50a19c3",
+        "type": "tab",
+        "label": "EMS Monitor old",
+        "disabled": true,
+        "info": ""
+    },
+    {
+        "id": "586a13438288b15a",
+        "type": "inject",
+        "z": "ebf96ee2a50a19c3",
+        "name": "EMS Tick",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "5",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 0.5,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 120,
+        "wires": [
+            [
+                "72e5cca1c8d702ee"
+            ]
+        ]
+    },
+    {
+        "id": "72e5cca1c8d702ee",
+        "type": "function",
+        "z": "ebf96ee2a50a19c3",
+        "name": "Read all parameters",
+        "func": "const t = global.get(\"telemetry\") || {};\n\n// read live values only\nconst PV_kW_available = Number(t.PV?.kW_avail);\nconst LOAD_kW = Number(t.Load?.kW);\nconst BATT_SoC_pct = Number(t.Batt?.SoC_pct);\nconst BATT_kW_charge_max = Number(t.Batt?.kW_chg_max);\nconst BATT_kW_discharge_max = Number(t.Batt?.kW_dis_max);\n\n// if device/value not available, assume off / unavailable\nconst GEN_available = (t.Gen?.available === true);\nconst GEN_rated_kW = Number(t.Gen?.rated_kW) || 0;\n\nconst EDL_available = (t.EDL?.available === true);\nconst EDL_export_cap_kW = Number(t.EDL?.export_cap_kW) || 0;\n\n// limits and prefs can stay global/defaulted\nconst limits = global.get(\"limits\") || {\n    batt_dis_min_soc_pct: 50,\n    batt_stop_charge_soc_pct: 95,\n    gen_stop_soc_pct: 70\n};\n\nconst prefs = global.get(\"prefs\") || {\n    when_PV_excess: \"export\",\n    user_pref_source: \"EDL\"\n};\n\n// normalize missing values to \"device off\" behavior\nconst PV = {\n    kW_avail: Number.isFinite(PV_kW_available) ? PV_kW_available : 0\n};\n\nconst Load = {\n    kW: Number.isFinite(LOAD_kW) ? LOAD_kW : 0\n};\n\nconst Batt = {\n    SoC_pct: Number.isFinite(BATT_SoC_pct) ? BATT_SoC_pct : 0,\n    kW_chg_max: Number.isFinite(BATT_kW_charge_max) ? BATT_kW_charge_max : 0,\n    kW_dis_max: Number.isFinite(BATT_kW_discharge_max) ? BATT_kW_discharge_max : 0\n};\n\nconst Gen = {\n    available: GEN_available,\n    rated_kW: GEN_rated_kW\n};\n\nconst EDL = {\n    available: EDL_available,\n    export_cap_kW: EDL_export_cap_kW\n};\n\nconst P_excess = PV.kW_avail - Load.kW;\n\n// keep telemetry updated from real reads only\nglobal.set(\"telemetry\", { PV, Load, Batt, Gen, EDL });\nglobal.set(\"limits\", limits);\nglobal.set(\"prefs\", prefs);\n\nmsg.topic = \"ems.tick\";\nmsg.payload = {\n    PV,\n    Load,\n    Batt,\n    Gen,\n    EDL,\n    limits,\n    prefs,\n    pv_kW: PV.kW_avail,\n    load_kW: Load.kW,\n    P_excess\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 120,
+        "wires": [
+            [
+                "ec76a074564cc609",
+                "5a084fd6e16dda73",
+                "35adb96eb301631b"
+            ]
+        ]
+    },
+    {
+        "id": "ec76a074564cc609",
+        "type": "switch",
+        "z": "ebf96ee2a50a19c3",
+        "name": "PV > Load ?",
+        "property": "payload.P_excess",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gte",
+                "v": "0",
+                "vt": "num"
+            },
+            {
+                "t": "lt",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 580,
+        "y": 120,
+        "wires": [
+            [
+                "9457819d56b2dae6"
+            ],
+            [
+                "1ef46a4db5565815"
+            ]
+        ]
+    },
+    {
+        "id": "9457819d56b2dae6",
+        "type": "function",
+        "z": "ebf96ee2a50a19c3",
+        "name": "PV > Load",
+        "func": "// here we either use excess to charge or export to edl, based on user pref\nconst t = msg.payload || {};\nconst P_excess = Number(t.P_excess) || 0;\n\nconst Batt = t.Batt || {};\nconst EDL = t.EDL || {};\nconst limits = t.limits || {};\nconst prefs = t.prefs || {};\nconst Load = t.Load || {};\n\n// check if we can charge battery\nconst stopSOC = Number(limits.batt_stop_charge_soc_pct) || 95;\nconst soc = Number(Batt.SoC_pct);\n\nconst battCanCharge =\n  Number.isFinite(soc) &&\n  soc < stopSOC ;\nconst battChgCap = battCanCharge ? Number(Batt.kW_chg_max) : 0;\n\n// check if edl export is available\nconst exportCap = (EDL.available && Number(EDL.export_cap_kW) > 0)\n  ? Number(EDL.export_cap_kW)\n  : 0;\n\nconst exportPossible = exportCap > 0;\n\n// initialize\nlet Export_kW = 0;\nlet Batt_kW = 0;\nlet PV_limit_kW = null;\nlet State = \"Monitoring\";\n\n\nconst pref = String(prefs.when_PV_excess || \"charge\").toLowerCase();\n\n\nif (pref === \"export\" || pref === \"export_first\") {\n\n  if (exportPossible) {\n    Export_kW = Math.min(P_excess, exportCap);\n    const remaining = P_excess - Export_kW;\n\n    if (remaining > 0 && battCanCharge) {\n      Batt_kW = Math.min(remaining, battChgCap);\n      State = \"Charge+Export\";\n    } else {\n      State = \"Export\";\n    }\n\n  } else if (battCanCharge) {\n    Batt_kW = Math.min(P_excess, battChgCap);\n    State = \"Charge\";\n  } else {\n    PV_limit_kW = Number(Load.kW) || 0;\n    State = \"Curtail_PV\";\n  }\n}\n// pref is charge first:\nelse {\n\n  if (battCanCharge) {\n    Batt_kW = Math.min(P_excess, battChgCap);\n    const remaining = P_excess - Batt_kW;\n\n    if (remaining > 0 && exportPossible) {\n      Export_kW = Math.min(remaining, exportCap);\n      State = \"Charge+Export\";\n    } else {\n      State = \"Charge\";\n    }\n\n  } else if (exportPossible) {\n    Export_kW = Math.min(P_excess, exportCap);\n    State = \"Export\";\n  } else {\n    PV_limit_kW = Number(Load.kW) || 0;\n    State = \"Curtail_PV\";\n  }\n}\n\n\nmsg.topic = \"ems/commands\";\nmsg.payload = {\n  Set: {\n    Export_kW,\n    Batt_kW,\n    PV_limit_kW,\n    Gen_on: false,\n    Gen_kW_target: null,\n    battCanCharge,\n  },\n  State\n};\n\nglobal.set(\"last_command\", msg.payload);\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 80,
+        "wires": [
+            [
+                "8160816eabe0db35",
+                "a422d5e4ac9598ab"
+            ]
+        ]
+    },
+    {
+        "id": "1ef46a4db5565815",
+        "type": "function",
+        "z": "ebf96ee2a50a19c3",
+        "name": "PV < Load",
+        "func": "const t = msg.payload || {};\nconst Batt = t.Batt || {};\nconst EDL = t.EDL || {};\nconst Gen = t.Gen || {};\nconst limits = t.limits || {};\nconst prefs = t.prefs || {};\n\nconst pv_kW = Number(t.pv_kW) || 0;\nconst load_kW = Number(t.load_kW) || 0;\nconst deficit_kW = Math.max(0, load_kW - pv_kW);\n\n// Use real SoC if available\nconst soc = Number(Batt.SoC_pct) || 0;\n\nconst dischargeSOC = Number(limits.batt_dis_min_soc_pct) || 70;\nconst genStopSOC = Number(limits.gen_stop_soc_pct) || 70;\n\nconst genAvailable = Gen.available === true;\nconst edlAvailable = EDL.available === true;\n\nconst prevState = global.get(\"ems_state\") || \"Idle\";\n\nlet State = prevState;\nlet Batt_kW = 0;\nlet Export_kW = 0;\nlet Gen_on = false;\nlet Gen_kW_target = 0;\n\n// If already in generator mode, do not switch directly to battery\n// unless SoC has risen above genStopSOC\nif (prevState === \"Generator+Charge\") {\n    if (genAvailable && soc < genStopSOC && pv_kW <= load_kW) {\n        State = \"Generator+Charge\";\n        Gen_on = true;\n        Gen_kW_target = Number(Gen.rated_kW) || 0;\n        Batt_kW = Number(Batt.kW_chg_max) || 0;\n\n    } else if (soc >= dischargeSOC && deficit_kW > 0) {\n        State = \"Discharge\";\n        Batt_kW = -Math.min(deficit_kW, Number(Batt.kW_dis_max) || 0);\n    }\n} else {\n    \n    if (soc >= dischargeSOC && deficit_kW > 0) {\n        State = \"Discharge\";\n        Batt_kW = -Math.min(deficit_kW, Number(Batt.kW_dis_max) || 0);\n    }\n    else if (prefs.user_pref_source === \"EDL\" && edlAvailable) {\n        State = \"UseEDL\";\n        Export_kW = -deficit_kW;\n    }\n    else if (prefs.user_pref_source === \"Gen\" && genAvailable) {\n        State = \"Generator+Charge\";\n        Gen_on = true;\n        Gen_kW_target = Number(Gen.rated_kW) || 0;\n        Batt_kW = Number(Batt.kW_chg_max) || 0;\n    }\n    \n    else if (genAvailable) {\n        State = \"Generator+Charge\";\n        Gen_on = true;\n        Gen_kW_target = Number(Gen.rated_kW) || 0;\n        Batt_kW = Number(Batt.kW_chg_max) || 0;\n    }\n    else if (edlAvailable) {\n        State = \"UseEDL\";\n        Export_kW = -deficit_kW;\n    }\n    // No source available\n    else {\n        State = \"LoadShedding\";\n    }\n}\n\nglobal.set(\"ems_state\", State);\n\nmsg.payload = {\n    Set: {\n        Batt_kW,\n        Export_kW,\n        PV_limit_kW: null,\n        Gen_on,\n        Gen_kW_target\n    },\n    State\n};\n\nglobal.set(\"last_command\", msg.payload);\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 160,
+        "wires": [
+            [
+                "8160816eabe0db35",
+                "996d7c2777bda1f5"
+            ]
+        ]
+    },
+    {
+        "id": "8160816eabe0db35",
+        "type": "debug",
+        "z": "ebf96ee2a50a19c3",
+        "name": "EMS State",
+        "active": true,
+        "tosidebar": true,
+        "complete": "payload",
+        "x": 1040,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "5a084fd6e16dda73",
+        "type": "debug",
+        "z": "ebf96ee2a50a19c3",
+        "name": "debug 8",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 530,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "35adb96eb301631b",
+        "type": "link out",
+        "z": "ebf96ee2a50a19c3",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [
+            "658e7d8d6cfe5172"
+        ],
+        "x": 385,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "996d7c2777bda1f5",
+        "type": "link out",
+        "z": "ebf96ee2a50a19c3",
+        "name": "link out 2",
+        "mode": "link",
+        "links": [
+            "658e7d8d6cfe5172"
+        ],
+        "x": 945,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "a422d5e4ac9598ab",
+        "type": "link out",
+        "z": "ebf96ee2a50a19c3",
+        "name": "link out 3",
+        "mode": "link",
+        "links": [
+            "658e7d8d6cfe5172"
+        ],
+        "x": 905,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "40ce183224c7e624",
+        "type": "tab",
+        "label": "EMS Monitor - Site Protected",
+        "disabled": false,
+        "info": "Single site-protected decision engine. PV zero must persist 5 s before accepted; Vmax uses three phases; gradual 235-240 V export derating, immediate 240 V hard block, 10 s stable recovery; stale telemetry fail-safe. No time-of-day scheduling. Physical actuation tabs are disabled in this staging build."
+    },
+    {
+        "id": "f3f145b7b3f3936b",
+        "type": "inject",
+        "z": "40ce183224c7e624",
+        "name": "EMS Tick 2s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 2,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 120,
+        "wires": [
+            [
+                "6ea3a70641d64dc5"
+            ]
+        ]
+    },
+    {
+        "id": "6ea3a70641d64dc5",
+        "type": "function",
+        "z": "40ce183224c7e624",
+        "name": "Read all parameters",
+        "func": "// SITE-PROTECTED EMS INPUT SNAPSHOT\nconst t = global.get(\"telemetry\") || {};\nconst limits = global.get(\"limits\") || {};\nconst prefs = global.get(\"prefs\") || {};\nconst cfg = global.get(\"site_config\") || {};\n\nfunction finite(v) {\n    const n = Number(v);\n    return Number.isFinite(n) ? n : null;\n}\nfunction age(ts) {\n    const n = Number(ts);\n    return Number.isFinite(n) ? Date.now() - n : Infinity;\n}\n\nconst PV = { ...(t.PV || {}) };\nconst Load = { ...(t.Load || {}) };\nconst Batt = { ...(t.Batt || {}) };\nconst Gen = { ...(t.Gen || {}) };\nconst EDL = { ...(t.EDL || {}) };\nconst Site = { ...(t.Site || {}), config: cfg };\n\nconst pv = finite(PV.kW_avail ?? PV.kW);\nconst load = finite(Load.kW);\nconst soc = finite(Batt.SoC_pct);\n\nconst pvAge = age(PV.updated_at);\nconst loadAge = age(Load.updated_at);\nconst battAge = age(Batt.updated_at);\nconst voltageAge = age(Site.updated_at);\n\nconst powerStaleMs = Number(cfg.power_stale_ms) || 10000;\nconst voltageStaleMs = Number(cfg.voltage_stale_ms) || 6000;\n\nconst health = {\n    pv_ok: pv !== null && pvAge <= powerStaleMs,\n    load_ok: load !== null && loadAge <= powerStaleMs,\n    batt_ok: soc !== null && battAge <= powerStaleMs,\n    voltage_ok: Site.voltageReadingsOk === true && voltageAge <= voltageStaleMs,\n    pv_age_ms: pvAge,\n    load_age_ms: loadAge,\n    batt_age_ms: battAge,\n    voltage_age_ms: voltageAge\n};\n\nmsg.topic = \"ems.tick\";\nmsg.payload = {\n    PV, Load, Batt, Gen, EDL, Site, limits, prefs, cfg, health,\n    pv_kW: pv,\n    load_kW: load,\n    P_excess: (health.pv_ok && health.load_ok) ? pv - load : null\n};\n\nnode.status({\n    fill: health.pv_ok && health.load_ok ? (health.voltage_ok ? \"green\" : \"yellow\") : \"red\",\n    shape: \"dot\",\n    text: `PV ${pv ?? \"?\"} | Load ${load ?? \"?\"} | Vage ${Math.round(voltageAge)}ms`\n});\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 120,
+        "wires": [
+            [
+                "5a8eb0c9869fa877",
+                "30413b93a0f76c49",
+                "48eb34365aa889ed"
+            ]
+        ]
+    },
+    {
+        "id": "5a8eb0c9869fa877",
+        "type": "switch",
+        "z": "40ce183224c7e624",
+        "name": "Surplus / Deficit with deadband",
+        "property": "payload.P_excess",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "gt",
+                "v": "0.5",
+                "vt": "num"
+            },
+            {
+                "t": "else"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 610,
+        "y": 200,
+        "wires": [
+            [
+                "e649bd4e91a8357b"
+            ],
+            [
+                "118fc82bc5617a7b"
+            ]
+        ]
+    },
+    {
+        "id": "e649bd4e91a8357b",
+        "type": "function",
+        "z": "40ce183224c7e624",
+        "name": "PV surplus + voltage supervisor",
+        "func": "const t = msg.payload || {};\nconst Batt = t.Batt || {};\nconst EDL = t.EDL || {};\nconst Load = t.Load || {};\nconst Site = t.Site || {};\nconst limits = t.limits || {};\nconst prefs = t.prefs || {};\nconst cfg = t.cfg || {};\nconst health = t.health || {};\n\nfunction n(v,d=0){ const x=Number(v); return Number.isFinite(x)?x:d; }\n\nconst now = Date.now();\n\n// If core power telemetry is stale, do not make an energy-routing decision.\n// Emit zero high-level commands and an explicit DataStale state.\nif (health.pv_ok !== true || health.load_ok !== true || t.P_excess === null || t.P_excess === undefined) {\n    msg.topic=\"ems/commands\";\n    msg.payload={\n        ts:now,\n        Set:{Export_kW:0,Batt_kW:0,PV_limit_kW:null,Gen_on:false,Gen_kW_target:null},\n        State:\"DataStale\",\n        SiteProtection:{\n            active:true,\n            mode:\"DATA_STALE\",\n            reason:[\"PV_OR_LOAD_STALE\"],\n            pv_age_ms:health.pv_age_ms,\n            load_age_ms:health.load_age_ms,\n            voltage_age_ms:health.voltage_age_ms\n        }\n    };\n    global.set(\"ems_state\",\"DataStale\");\n    global.set(\"last_command\",msg.payload);\n    node.status({fill:\"red\",shape:\"ring\",text:\"DataStale: PV/load telemetry\"});\n    return msg;\n}\n\nconst P = Math.max(0, n(t.P_excess));\nconst load_kW = Math.max(0, n(t.load_kW));\nconst soc = Number(Batt.SoC_pct);\nconst stopSOC = n(limits.batt_stop_charge_soc_pct,95);\nconst battCanCharge = health.batt_ok===true && Number.isFinite(soc) && soc < stopSOC;\nconst battChgCap = battCanCharge ? Math.max(0,n(Batt.kW_chg_max,n(limits.batt_chg_max_kW,10))) : 0;\n\nconst edlAvailable = EDL.available === true;\nconst exportCap = edlAvailable ? Math.max(0,n(EDL.export_cap_kW,n(cfg.default_export_cap_kW,45))) : 0;\n\nconst V1 = Number(Site.VL1), V2 = Number(Site.VL2), V3 = Number(Site.VL3);\nconst phaseV = [V1,V2,V3].filter(Number.isFinite);\nconst VmaxRaw = phaseV.length ? Math.max(...phaseV) : null;\n\nconst fullV = n(cfg.full_export_below_V,235);\nconst hardV = n(cfg.hard_block_V,240);\nconst recoverV = n(cfg.recover_below_V,235);\nconst recoverHold = n(cfg.recover_hold_ms,10000);\nconst emaAlpha = Math.max(0.05,Math.min(1,n(cfg.voltage_ema_alpha,0.35)));\n\n// Filter voltage for gradual derating, but preserve immediate raw high-voltage block.\nlet VmaxControl = null;\nif (VmaxRaw !== null && health.voltage_ok === true) {\n    const prev = Number(global.get(\"site_vmax_ema\"));\n    VmaxControl = Number.isFinite(prev) ? (emaAlpha*VmaxRaw + (1-emaAlpha)*prev) : VmaxRaw;\n    global.set(\"site_vmax_ema\",VmaxControl);\n} else {\n    const prev = Number(global.get(\"site_vmax_ema\"));\n    VmaxControl = Number.isFinite(prev) ? prev : null;\n}\n\nlet latch = global.get(\"site_voltage_latch\") || { blocked:false, recover_since:null };\nconst voltageFresh = health.voltage_ok === true;\n\nif (!voltageFresh && cfg.block_export_on_stale_voltage !== false) {\n    latch.blocked = true;\n    latch.recover_since = null;\n} else if (VmaxRaw !== null && VmaxRaw >= hardV) {\n    // Immediate protection on an actual phase reaching the hard threshold.\n    latch.blocked = true;\n    latch.recover_since = null;\n} else if (latch.blocked) {\n    if (VmaxControl !== null && VmaxControl <= recoverV && voltageFresh) {\n        if (!Number.isFinite(Number(latch.recover_since))) latch.recover_since = now;\n        if (now - Number(latch.recover_since) >= recoverHold) {\n            latch.blocked = false;\n            latch.recover_since = null;\n        }\n    } else {\n        latch.recover_since = null;\n    }\n}\nglobal.set(\"site_voltage_latch\", latch);\n\n// Full export at/below fullV; linear derating up to hardV.\n// A latched block or stale voltage forces export factor to zero.\nlet exportFactor = 0;\nif (!latch.blocked && voltageFresh && VmaxControl !== null && exportCap > 0) {\n    if (VmaxControl <= fullV) exportFactor = 1;\n    else if (VmaxControl < hardV) exportFactor = Math.max(0, Math.min(1, (hardV - VmaxControl)/(hardV-fullV)));\n}\n\nlet Export_kW=0, Batt_kW=0, PV_limit_kW=null, State=\"Monitoring\";\nlet remaining=P;\nlet reason=[];\n\nfunction chargeFromRemaining() {\n    if (remaining > 0.05 && battCanCharge && battChgCap > 0) {\n        const x=Math.min(remaining,battChgCap);\n        Batt_kW += x;\n        remaining -= x;\n    }\n}\nfunction exportFromRemaining() {\n    if (remaining > 0.05 && exportFactor > 0 && exportCap > 0) {\n        const permitted = Math.min(exportCap, P * exportFactor);\n        const x=Math.min(remaining, permitted);\n        Export_kW += x;\n        remaining -= x;\n    }\n}\n\n// No time-of-day scheduling. Follow the configured PV-surplus preference at all times,\n// subject to voltage protection, battery capability, and data-freshness limits.\nconst pref=String(prefs.when_PV_excess || \"export_first\").toLowerCase();\nif (pref === \"charge\" || pref === \"charge_first\") {\n    reason.push(\"PREF_CHARGE_FIRST\");\n    chargeFromRemaining();\n    exportFromRemaining();\n} else {\n    reason.push(\"EXPORT_FIRST\");\n    exportFromRemaining();\n    chargeFromRemaining();\n}\n\nif (latch.blocked) reason.push(\"VOLTAGE_EXPORT_BLOCKED\");\nelse if (exportFactor < 0.999) reason.push(`VOLTAGE_DERATE_${Math.round(exportFactor*100)}pct`);\nif (!voltageFresh) reason.push(\"VOLTAGE_STALE_FAILSAFE\");\n\nif (remaining > 0.05) {\n    PV_limit_kW = Math.max(0, load_kW + Batt_kW + Export_kW);\n    reason.push(\"CURTAIL_RESIDUAL\");\n}\n\nif (Export_kW > 0.05 && Batt_kW > 0.05) State=\"Charge+Export\";\nelse if (Export_kW > 0.05) State=\"Export\";\nelse if (Batt_kW > 0.05 && PV_limit_kW !== null) State=\"Charge+Curtail\";\nelse if (Batt_kW > 0.05) State=\"Charge\";\nelse if (PV_limit_kW !== null) State=\"Curtail_PV\";\nelse State=\"Monitoring\";\n\nmsg.topic=\"ems/commands\";\nmsg.payload={\n    ts:now,\n    Set:{\n        Export_kW:Number(Export_kW.toFixed(3)),\n        Batt_kW:Number(Batt_kW.toFixed(3)),\n        PV_limit_kW:PV_limit_kW===null?null:Number(PV_limit_kW.toFixed(3)),\n        Gen_on:false,\n        Gen_kW_target:null,\n        battCanCharge\n    },\n    State,\n    SiteProtection:{\n        active:latch.blocked || exportFactor < 0.999 || !voltageFresh,\n        mode:latch.blocked ? \"VOLTAGE_BLOCK\" : (exportFactor<0.999 ? \"VOLTAGE_DERATE\" : \"NORMAL\"),\n        reason,\n        V1:Number.isFinite(V1)?V1:null,\n        V2:Number.isFinite(V2)?V2:null,\n        V3:Number.isFinite(V3)?V3:null,\n        Vmax_raw:VmaxRaw,\n        Vmax_control:VmaxControl,\n        voltageFresh,\n        voltageBlocked:latch.blocked,\n        exportFactor,\n        full_export_below_V:fullV,\n        hard_block_V:hardV,\n        recover_below_V:recoverV,\n        recover_hold_ms:recoverHold,\n        soc:Number.isFinite(soc)?soc:null,\n        P_excess:P,\n        exportCap,\n        battChgCap,\n        remaining_kW:Number(Math.max(0,remaining).toFixed(3))\n    }\n};\n\nglobal.set(\"ems_state\",State);\nglobal.set(\"site_status\",msg.payload.SiteProtection);\nglobal.set(\"last_command\",msg.payload);\n\nnode.status({\n    fill:latch.blocked?\"red\":(exportFactor<0.999?\"yellow\":\"green\"),\n    shape:\"dot\",\n    text:`${State} | V ${VmaxRaw ?? \"?\"}/${VmaxControl===null?\"?\":VmaxControl.toFixed(1)} | x${exportFactor.toFixed(2)}`\n});\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 890,
+        "y": 100,
+        "wires": [
+            [
+                "1a2b42661f88a8d4",
+                "35069c1e353e860c"
+            ]
+        ]
+    },
+    {
+        "id": "118fc82bc5617a7b",
+        "type": "function",
+        "z": "40ce183224c7e624",
+        "name": "PV deficit decision (correct EDL + data checks)",
+        "func": "const t = msg.payload || {};\nconst Batt=t.Batt||{}, EDL=t.EDL||{}, Gen=t.Gen||{}, limits=t.limits||{}, prefs=t.prefs||{}, health=t.health||{}, cfg=t.cfg||{};\nfunction n(v,d=0){const x=Number(v);return Number.isFinite(x)?x:d;}\n\nconst now=Date.now();\nif (health.pv_ok !== true || health.load_ok !== true || t.P_excess === null || t.P_excess === undefined) {\n    msg.topic=\"ems/commands\";\n    msg.payload={ts:now,Set:{Batt_kW:0,Export_kW:0,PV_limit_kW:null,Gen_on:false,Gen_kW_target:0},State:\"DataStale\",Reason:{reason:[\"PV_OR_LOAD_STALE\"],health}};\n    global.set(\"ems_state\",\"DataStale\");\n    global.set(\"last_command\",msg.payload);\n    node.status({fill:\"red\",shape:\"ring\",text:\"DataStale: PV/load telemetry\"});\n    return msg;\n}\n\nconst pv=n(t.pv_kW,0), load=n(t.load_kW,0);\nconst deficit=Math.max(0,load-pv);\nconst deadband=n(cfg.power_deadband_kW,0.5);\n\nconst soc=Number(Batt.SoC_pct);\nconst battOk=health.batt_ok===true && Number.isFinite(soc);\nconst battDisMax=battOk ? Math.max(0,n(Batt.kW_dis_max,n(limits.batt_dis_max_kW,10))) : 0;\nconst battChgMax=battOk ? Math.max(0,n(Batt.kW_chg_max,n(limits.batt_chg_max_kW,10))) : 0;\n\nconst minSOC=n(limits.batt_dis_min_soc_pct,20);\nconst genStopSOC=n(limits.gen_stop_soc_pct,70);\nconst edlAvailable=EDL.available===true;\nconst genAvailable=Gen.available===true;\nconst pref=String(prefs.user_pref_source||\"EDL\").toLowerCase();\nconst prev=global.get(\"ems_state\")||\"Monitoring\";\n\nlet State=\"Monitoring\", Batt_kW=0, Export_kW=0, Gen_on=false, Gen_kW_target=0;\nlet reason=[];\n\nif (deficit <= deadband) {\n    reason.push(\"POWER_DEADBAND\");\n} else if (prev===\"Generator+Charge\" && genAvailable && battOk && soc<genStopSOC) {\n    State=\"Generator+Charge\";\n    Gen_on=true;\n    Gen_kW_target=n(Gen.rated_kW,0);\n    Batt_kW=battChgMax;\n    reason.push(\"GENERATOR_HOLD_UNTIL_SOC\");\n} else {\n    const canDischarge=battOk && soc>minSOC && battDisMax>0;\n    const useBattery=()=>{State=\"Discharge\";Batt_kW=-Math.min(deficit,battDisMax);reason.push(\"BATTERY_SUPPORT\");};\n    const useEDL=()=>{State=\"UseEDL\";Export_kW=-Math.min(deficit,Math.max(0,n(EDL.import_cap_kW,n(cfg.default_import_cap_kW,45))));reason.push(\"EDL_IMPORT\");};\n    const useGen=()=>{State=\"Generator+Charge\";Gen_on=true;Gen_kW_target=n(Gen.rated_kW,0);Batt_kW=battChgMax;reason.push(\"GENERATOR\");};\n\n    if (pref===\"battery\" || pref===\"batt\") {\n        if (canDischarge) useBattery();\n        else if (edlAvailable) useEDL();\n        else if (genAvailable) useGen();\n        else {State=\"LoadShedding\";reason.push(\"NO_SOURCE\");}\n    } else if (pref===\"gen\" || pref===\"generator\") {\n        if (genAvailable) useGen();\n        else if (edlAvailable) useEDL();\n        else if (canDischarge) useBattery();\n        else {State=\"LoadShedding\";reason.push(\"NO_SOURCE\");}\n    } else {\n        // EDL preference: use EDL first, then battery, then generator.\n        if (edlAvailable) useEDL();\n        else if (canDischarge) useBattery();\n        else if (genAvailable) useGen();\n        else {State=\"LoadShedding\";reason.push(\"NO_SOURCE\");}\n    }\n}\n\nmsg.topic=\"ems/commands\";\nmsg.payload={\n    ts:Date.now(),\n    Set:{Batt_kW:Number(Batt_kW.toFixed(3)),Export_kW:Number(Export_kW.toFixed(3)),PV_limit_kW:null,Gen_on,Gen_kW_target},\n    State,\n    Reason:{reason,pv_kW:pv,load_kW:load,deficit_kW:deficit,soc:battOk?soc:null,minSOC,edlAvailable,genAvailable,battDataFresh:battOk}\n};\nglobal.set(\"ems_state\",State);\nglobal.set(\"last_command\",msg.payload);\nnode.status({fill:State===\"LoadShedding\"?\"red\":\"green\",shape:\"dot\",text:`${State} | deficit ${deficit.toFixed(2)}kW | EDL ${edlAvailable}`});\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 920,
+        "y": 300,
+        "wires": [
+            [
+                "1a2b42661f88a8d4",
+                "068c5c1e207394f3"
+            ]
+        ]
+    },
+    {
+        "id": "1a2b42661f88a8d4",
+        "type": "debug",
+        "z": "40ce183224c7e624",
+        "name": "EMS State",
+        "active": true,
+        "tosidebar": true,
+        "complete": "payload",
+        "x": 1190,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "30413b93a0f76c49",
+        "type": "debug",
+        "z": "40ce183224c7e624",
+        "name": "debug 8",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 530,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "48eb34365aa889ed",
+        "type": "link out",
+        "z": "40ce183224c7e624",
+        "name": "link out 1",
+        "mode": "link",
+        "links": [
+            "658e7d8d6cfe5172"
+        ],
+        "x": 385,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "068c5c1e207394f3",
+        "type": "link out",
+        "z": "40ce183224c7e624",
+        "name": "link out 2",
+        "mode": "link",
+        "links": [
+            "658e7d8d6cfe5172"
+        ],
+        "x": 945,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "35069c1e353e860c",
+        "type": "link out",
+        "z": "40ce183224c7e624",
+        "name": "link out 3",
+        "mode": "link",
+        "links": [
+            "658e7d8d6cfe5172"
+        ],
+        "x": 905,
+        "y": 40,
+        "wires": []
+    },
+    {
+        "id": "3962020e406a76b7",
+        "type": "tab",
+        "label": "Victron ESS Modbus TCP",
+        "disabled": true,
+        "info": "Write Victron ESS charge control over Modbus-TCP. Edit Cerbo IP in the Modbus client before deploy."
+    },
+    {
+        "id": "4f5574e0905ee81f",
+        "type": "inject",
+        "z": "3962020e406a76b7",
+        "name": "ESS enabled",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "1",
+        "payloadType": "num",
+        "x": 140,
+        "y": 120,
+        "wires": [
+            [
+                "d41d9394b025ede4"
+            ]
+        ]
+    },
+    {
+        "id": "048ebd58124447ea",
+        "type": "inject",
+        "z": "3962020e406a76b7",
+        "name": "External control ",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "3",
+        "payloadType": "num",
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "d41d9394b025ede4"
+            ]
+        ]
+    },
+    {
+        "id": "d41d9394b025ede4",
+        "type": "function",
+        "z": "3962020e406a76b7",
+        "name": "Build Modbus write",
+        "func": "// Victron official docs:\n// Unit ID 100 is recommended for system-level data on GX.\n// Register 2705 controls battery charging in ESS mode 2/3 docs.\n// 0 = disable charging, 100 = allow charging.\n\nconst value = Number(msg.payload);\nif (![1, 3].includes(value)) {\n    node.error('Value must be 1 or 3', msg);\n    return null;\n}\n\nmsg.payload = {\n    value: value,\n    fc: 6,\n    unitid: 100,\n    address: 2902,\n    quantity: 1\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 150,
+        "wires": [
+            [
+                "1682abbbf3d264d0",
+                "5a5f230b88639c5c"
+            ]
+        ]
+    },
+    {
+        "id": "5a5f230b88639c5c",
+        "type": "debug",
+        "z": "3962020e406a76b7",
+        "name": "Write request",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.value",
+        "statusType": "msg",
+        "x": 700,
+        "y": 190,
+        "wires": []
+    },
+    {
+        "id": "5b7a5420bd0a5805",
+        "type": "debug",
+        "z": "3962020e406a76b7",
+        "name": "Write OK",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 940,
+        "y": 110,
+        "wires": []
+    },
+    {
+        "id": "5e9c946453ed43ec",
+        "type": "debug",
+        "z": "3962020e406a76b7",
+        "name": "Write error",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "error.message",
+        "statusType": "msg",
+        "x": 940,
+        "y": 150,
+        "wires": []
+    },
+    {
+        "id": "6dc2bcd6eb4110c9",
+        "type": "function",
+        "z": "3962020e406a76b7",
+        "name": "Parse read value",
+        "func": "const arr = msg.payload;\nconst value = Array.isArray(arr) ? arr[0] : arr;\nmsg.payload = {\n    register: 2902,\n    value: value,\n    meaning: value === 0 ? 'charging disabled' : (value === 100 ? 'charging allowed' : 'other value')\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 670,
+        "y": 290,
+        "wires": [
+            [
+                "1fac757efd882df6"
+            ]
+        ]
+    },
+    {
+        "id": "1fac757efd882df6",
+        "type": "debug",
+        "z": "3962020e406a76b7",
+        "name": "Read result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.meaning",
+        "statusType": "msg",
+        "x": 900,
+        "y": 290,
+        "wires": []
+    },
+    {
+        "id": "b6df52ff25aa916a",
+        "type": "debug",
+        "z": "3962020e406a76b7",
+        "name": "Read error",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "error.message",
+        "statusType": "msg",
+        "x": 650,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "1f1e5926c34f9818",
+        "type": "debug",
+        "z": "3962020e406a76b7",
+        "name": "debug 34",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 530,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "688afcae57141ce1",
+        "type": "debug",
+        "z": "3962020e406a76b7",
+        "name": "debug 40",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 730,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "abba8f5eac3c646b",
+        "type": "debug",
+        "z": "3962020e406a76b7",
+        "name": "debug 41",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 630,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "b9806531ee4880a7",
+        "type": "modbus-read",
+        "z": "3962020e406a76b7",
+        "name": "Read charge control 2902",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "100",
+        "dataType": "HoldingRegister",
+        "adr": "2902",
+        "quantity": "1",
+        "rate": "1",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "f0be5ade71c9d71a",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 430,
+        "y": 290,
+        "wires": [
+            [
+                "6dc2bcd6eb4110c9",
+                "1f1e5926c34f9818"
+            ],
+            [
+                "b6df52ff25aa916a"
+            ]
+        ]
+    },
+    {
+        "id": "65b9169a7d972d25",
+        "type": "modbus-read",
+        "z": "3962020e406a76b7",
+        "name": "Read charge control 2704",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "100",
+        "dataType": "HoldingRegister",
+        "adr": "842",
+        "quantity": "1",
+        "rate": "1",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "f0be5ade71c9d71a",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 430,
+        "y": 480,
+        "wires": [
+            [
+                "688afcae57141ce1"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "ec349f1291c3180b",
+        "type": "modbus-read",
+        "z": "3962020e406a76b7",
+        "name": "Read charge control 2704",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "227",
+        "dataType": "HoldingRegister",
+        "adr": "37",
+        "quantity": "1",
+        "rate": "1",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "f0be5ade71c9d71a",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 430,
+        "y": 560,
+        "wires": [
+            [
+                "abba8f5eac3c646b"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "1682abbbf3d264d0",
+        "type": "modbus-flex-write",
+        "z": "3962020e406a76b7",
+        "name": "Write Cerbo register",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "f0be5ade71c9d71a",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 710,
+        "y": 130,
+        "wires": [
+            [
+                "5b7a5420bd0a5805"
+            ],
+            [
+                "5e9c946453ed43ec"
+            ]
+        ]
+    },
+    {
+        "id": "5850d2cd77d6ea73",
+        "type": "tab",
+        "label": "EMS Inputs Bridge",
+        "disabled": false,
+        "info": "Reads GoodWe + Cerbo, normalizes values, and updates global.telemetry for the EMS."
+    },
+    {
+        "id": "891a9f11c051e5e6",
+        "type": "inject",
+        "z": "5850d2cd77d6ea73",
+        "name": "Init EMS defaults",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 100,
+        "wires": [
+            [
+                "cefcbb099e12e73a",
+                "33c430f0bc7ab171"
+            ]
+        ]
+    },
+    {
+        "id": "cefcbb099e12e73a",
+        "type": "function",
+        "z": "5850d2cd77d6ea73",
+        "name": "Set limits / prefs / static defaults",
+        "func": "// Site-safe merged defaults. Existing runtime/user values win over defaults.\nconst prevLimits = global.get('limits') || {};\nconst prevPrefs = global.get('prefs') || {};\nconst prevSite = global.get('site_config') || {};\n\nconst limits = {\n    batt_dis_min_soc_pct: 20,\n    batt_stop_charge_soc_pct: 95,\n    gen_stop_soc_pct: 70,\n    batt_chg_max_kW: 10,\n    batt_dis_max_kW: 10,\n    ...prevLimits\n};\n\nconst prefs = {\n    when_PV_excess: 'export_first',\n    user_pref_source: 'EDL',\n    ...prevPrefs\n};\n\nconst site = {\n    // Voltage protection based on the highest of the three phases.\n    full_export_below_V: 235,\n    hard_block_V: 240,\n    recover_below_V: 238.5,\n    recover_hold_ms: 10000,\n    voltage_ema_alpha: 0.35,\n\n    // Freshness / signal filtering.\n    voltage_stale_ms: 6000,\n    power_stale_ms: 10000,\n    pv_zero_accept_ms: 5000,\n    pv_zero_epsilon_kW: 0.02,\n    power_deadband_kW: 0.5,\n\n    // Site defaults; can be overridden by MQTT user_preferences.\n    default_export_cap_kW: 450,\n    default_import_cap_kW: 450,\n\n    goodwe_rated_kW: 60,\n    goodwe_power_limit_address: 293,\n    goodwe_power_limit_scale: 1000,\n    goodwe_unit_id: 1,\n\n    // Fail-safe: stale/missing voltage blocks export.\n    block_export_on_stale_voltage: true,\n\n    ...prevSite\n};\n\nglobal.set('limits', limits);\nglobal.set('prefs', prefs);\nglobal.set('site_config', site);\n\nconst telem = global.get('telemetry') || {};\ntelem.EDL = telem.EDL || {};\ntelem.EDL.available = telem.EDL.available === true;\ntelem.EDL.export_cap_kW = Number.isFinite(Number(telem.EDL.export_cap_kW)) && Number(telem.EDL.export_cap_kW) > 0\n    ? Number(telem.EDL.export_cap_kW)\n    : (Number(global.get('gridExportLimit')) > 0 ? Number(global.get('gridExportLimit')) : site.default_export_cap_kW);\ntelem.EDL.import_cap_kW = Number.isFinite(Number(telem.EDL.import_cap_kW)) && Number(telem.EDL.import_cap_kW) > 0\n    ? Number(telem.EDL.import_cap_kW)\n    : site.default_import_cap_kW;\ntelem.Gen = telem.Gen || { on: false, available: false, kW_min: 0, kW_max: 0, rated_kW: 0 };\ntelem.Batt = telem.Batt || {};\ntelem.PV = telem.PV || {};\ntelem.Load = telem.Load || {};\ntelem.Site = telem.Site || {};\ntelem.Site.config = site;\nglobal.set('telemetry', telem);\n\nglobal.set('pv_rated_kW', site.goodwe_rated_kW);\nglobal.set('goodwe_curtail_addr', site.goodwe_power_limit_address);\nglobal.set('goodwe_unit_id', site.goodwe_unit_id);\nglobal.set('goodwe_power_limit_scale', site.goodwe_power_limit_scale);\n\nmsg.payload = { telemetry: telem, limits, prefs, site_config: site };\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 100,
+        "wires": [
+            [
+                "90e18340f5894b61"
+            ]
+        ]
+    },
+    {
+        "id": "90e18340f5894b61",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "Defaults set",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 690,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "723a9fcc36c0b632",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "GoodWe raw",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 390,
+        "y": 240,
+        "wires": []
+    },
+    {
+        "id": "cfdc664ff19d62b9",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "GoodWe read error",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "error.message",
+        "statusType": "msg",
+        "x": 390,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "33c430f0bc7ab171",
+        "type": "function",
+        "z": "5850d2cd77d6ea73",
+        "name": "Parse Cerbo PV -> telemetry (5s zero filter)",
+        "func": "// CERBO TOTAL PV READ WITH ZERO-DEBOUNCE\n// Raw read: Unit 100, address 884, quantity 12.\n// A transient raw 0 kW is ignored until it persists for site_config.pv_zero_accept_ms.\n\nconst arr = Array.isArray(msg.payload?.data)\n    ? msg.payload.data\n    : Array.isArray(msg.payload)\n        ? msg.payload\n        : [];\n\nfunction u32(high, low) {\n    high = Number(high) & 0xFFFF;\n    low = Number(low) & 0xFFFF;\n    return high * 65536 + low;\n}\n\nif (arr.length < 12) {\n    node.status({ fill: \"red\", shape: \"ring\", text: `PV read error: ${arr.length}/12 regs` });\n    return null;\n}\n\nconst outL1 = u32(arr[0], arr[1]);\nconst outL2 = u32(arr[2], arr[3]);\nconst outL3 = u32(arr[4], arr[5]);\nconst inL1  = u32(arr[6], arr[7]);\nconst inL2  = u32(arr[8], arr[9]);\nconst inL3  = u32(arr[10], arr[11]);\n\nconst outputW = outL1 + outL2 + outL3;\nconst inputW  = inL1 + inL2 + inL3;\nconst rawW = outputW + inputW;\nconst rawkW = rawW / 1000;\n\nconst now = Date.now();\nconst cfg = global.get(\"site_config\") || {};\nconst zeroAcceptMs = Number(cfg.pv_zero_accept_ms) || 5000;\nconst zeroEps = Number(cfg.pv_zero_epsilon_kW);\nconst epsilon = Number.isFinite(zeroEps) ? Math.max(0, zeroEps) : 0.02;\n\nconst telem = global.get(\"telemetry\") || {};\nconst oldPV = telem.PV || {};\nlet zeroSince = Number(oldPV.zero_candidate_since_ms);\nif (!Number.isFinite(zeroSince)) zeroSince = null;\n\nlet acceptedkW = rawkW;\nlet zeroDebounceActive = false;\n\nif (rawkW <= epsilon) {\n    if (zeroSince === null) zeroSince = now;\n    const zeroForMs = now - zeroSince;\n\n    if (zeroForMs < zeroAcceptMs) {\n        const prev = Number(oldPV.kW_avail);\n        if (Number.isFinite(prev) && prev > epsilon) {\n            acceptedkW = prev; // hold the last valid non-zero PV briefly\n            zeroDebounceActive = true;\n        }\n    } else {\n        acceptedkW = 0;\n    }\n} else {\n    zeroSince = null;\n}\n\nconst acceptedW = Math.round(acceptedkW * 1000);\n\ntelem.PV = {\n    ...oldPV,\n    raw: arr,\n    output: { L1_W: outL1, L2_W: outL2, L3_W: outL3, W: outputW, kW: outputW / 1000 },\n    input:  { L1_W: inL1,  L2_W: inL2,  L3_W: inL3,  W: inputW,  kW: inputW / 1000 },\n    raw_W: rawW,\n    raw_kW: rawkW,\n    W: acceptedW,\n    kW: acceptedkW,\n    kW_avail: acceptedkW,\n    zero_candidate_since_ms: zeroSince,\n    zero_debounce_active: zeroDebounceActive,\n    zero_for_ms: zeroSince === null ? 0 : now - zeroSince,\n    updated_at: now\n};\n\nglobal.set(\"telemetry\", telem);\n\nmsg.payload = {\n    source: \"Cerbo\",\n    type: \"PV\",\n    raw: arr,\n    raw_pv_kW: rawkW,\n    accepted_pv_kW: acceptedkW,\n    zero_debounce_active: zeroDebounceActive,\n    PV: telem.PV\n};\n\nnode.status({\n    fill: zeroDebounceActive ? \"yellow\" : \"green\",\n    shape: \"dot\",\n    text: zeroDebounceActive\n        ? `PV raw 0 held at ${acceptedkW.toFixed(2)} kW`\n        : `PV ${acceptedkW.toFixed(2)} kW`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 200,
+        "wires": [
+            [
+                "254f8b89c161e0b0",
+                "a5a0080aefc06239",
+                "80317711de6c1f4d"
+            ]
+        ]
+    },
+    {
+        "id": "254f8b89c161e0b0",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "GoodWe parsed",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.pv_kW",
+        "statusType": "msg",
+        "x": 690,
+        "y": 200,
+        "wires": []
+    },
+    {
+        "id": "a0d9628a1a81bdc3",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "Cerbo raw",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 380,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "19120ef8422f12ee",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "Cerbo read error",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "error.message",
+        "statusType": "msg",
+        "x": 390,
+        "y": 460,
+        "wires": []
+    },
+    {
+        "id": "f6614f4365ac0bb9",
+        "type": "function",
+        "z": "5850d2cd77d6ea73",
+        "name": "Parse Cerbo Battery -> telemetry",
+        "func": "// CERBO BATTERY READING\nconst BLOCK_START = 259;\nconst arr = Array.isArray(msg.payload?.data)\n    ? msg.payload.data\n    : Array.isArray(msg.payload) ? msg.payload : [];\n\nfunction reg(addr) {\n    const idx = addr - BLOCK_START;\n    return idx >= 0 && idx < arr.length ? Number(arr[idx]) : undefined;\n}\nfunction s16(v) {\n    if (!Number.isFinite(v)) return NaN;\n    return v > 32767 ? v - 65536 : v;\n}\nfunction us(addr, scale=1) {\n    const v = reg(addr);\n    return Number.isFinite(v) ? v / scale : NaN;\n}\nfunction ss(addr, scale=1) {\n    const v = reg(addr);\n    return Number.isFinite(v) ? s16(v) / scale : NaN;\n}\n\nconst battV = us(259,100);\nconst battI = ss(261,10);\nconst battTemp = ss(262,10);\nconst soc = us(266,10);\nconst now = Date.now();\n\nconst limits = global.get(\"limits\") || {};\nconst telem = global.get(\"telemetry\") || {};\nconst old = telem.Batt || {};\n\ntelem.Batt = {\n    ...old,\n    SoC_pct: Number.isFinite(soc) ? soc : null,\n    V_batt: Number.isFinite(battV) ? battV : null,\n    I_batt: Number.isFinite(battI) ? battI : null,\n    Temp_C: Number.isFinite(battTemp) ? battTemp : null,\n    kW_chg_max: Number.isFinite(Number(old.kW_chg_max))\n        ? Number(old.kW_chg_max)\n        : (Number(limits.batt_chg_max_kW) || 10),\n    kW_dis_max: Number.isFinite(Number(old.kW_dis_max))\n        ? Number(old.kW_dis_max)\n        : (Number(limits.batt_dis_max_kW) || 10),\n    updated_at: now\n};\n\ntelem.CerboBatteryRaw = { block_start: BLOCK_START, values: arr, updated_at: now };\nglobal.set(\"telemetry\", telem);\n\nmsg.payload = { source:\"Cerbo\", type:\"Battery\", Batt:telem.Batt, raw:arr };\nnode.status({\n    fill: Number.isFinite(Number(telem.Batt.SoC_pct)) ? \"green\" : \"yellow\",\n    shape:\"dot\",\n    text:`SoC ${telem.Batt.SoC_pct ?? \"?\"}% | ${telem.Batt.V_batt ?? \"?\"}V`\n});\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 410,
+        "y": 380,
+        "wires": [
+            [
+                "d869cdf06903d133",
+                "a5a0080aefc06239",
+                "9b91693748af9248"
+            ]
+        ]
+    },
+    {
+        "id": "d869cdf06903d133",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "Cerbo parsed",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.load_kW",
+        "statusType": "msg",
+        "x": 680,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "a5a0080aefc06239",
+        "type": "link out",
+        "z": "5850d2cd77d6ea73",
+        "name": "to snapshot",
+        "mode": "link",
+        "links": [
+            "bae3d221a6b78a9f",
+            "658e7d8d6cfe5172"
+        ],
+        "x": 655,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "bae3d221a6b78a9f",
+        "type": "link in",
+        "z": "5850d2cd77d6ea73",
+        "name": "from parsers",
+        "links": [
+            "a5a0080aefc06239"
+        ],
+        "x": 125,
+        "y": 680,
+        "wires": [
+            [
+                "27fb7d12be57b1f0"
+            ]
+        ]
+    },
+    {
+        "id": "27fb7d12be57b1f0",
+        "type": "function",
+        "z": "5850d2cd77d6ea73",
+        "name": "Build EMS snapshot",
+        "func": "const telem = global.get('telemetry') || {};\nconst limits = global.get('limits') || {};\nconst prefs = global.get('prefs') || {};\n\nconst PV = telem.PV || {};\nconst Load = telem.Load || {};\nconst Batt = telem.Batt || {};\nconst Gen = telem.Gen || {};\nconst EDL = telem.EDL || {};\n\nmsg.topic = 'ems.snapshot';\nmsg.payload = {\n    ts: Date.now(),\n    PV: {\n        kW_avail: Number(PV.kW_avail) || 0,\n        W: Number(PV.W) || 0\n    },\n    Load: {\n        kW: Number(Load.kW) || 0,\n        W: Number(Load.W) || 0\n    },\n    Batt: {\n        SoC_pct: Number(Batt.SoC_pct) || 0,\n        kW_chg_max: Number(Batt.kW_chg_max) || 0,\n        kW_dis_max: Number(Batt.kW_dis_max) || 0\n    },\n    Gen: Gen,\n    EDL: EDL,\n    limits: limits,\n    prefs: prefs,\n    P_excess: (Number(PV.kW_avail) || 0) - (Number(Load.kW) || 0)\n};\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 680,
+        "wires": [
+            [
+                "f482f63227e1fd84"
+            ]
+        ]
+    },
+    {
+        "id": "f482f63227e1fd84",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "EMS snapshot",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.P_excess",
+        "statusType": "msg",
+        "x": 580,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "9b91693748af9248",
+        "type": "link out",
+        "z": "5850d2cd77d6ea73",
+        "name": "link out 4",
+        "mode": "link",
+        "links": [
+            "2b4b379011df06f1",
+            "658e7d8d6cfe5172"
+        ],
+        "x": 522,
+        "y": 430,
+        "wires": []
+    },
+    {
+        "id": "80317711de6c1f4d",
+        "type": "link out",
+        "z": "5850d2cd77d6ea73",
+        "name": "link out 5",
+        "mode": "link",
+        "links": [
+            "658e7d8d6cfe5172"
+        ],
+        "x": 575,
+        "y": 280,
+        "wires": []
+    },
+    {
+        "id": "3db097b341bb6f23",
+        "type": "function",
+        "z": "5850d2cd77d6ea73",
+        "name": "function 2",
+        "func": "// Get raw value from Modbus node\nconst raw =\n    Array.isArray(msg.payload) ? msg.payload[0] :\n    Array.isArray(msg.values) ? msg.values[0] :\n    msg.payload;\n\n// Convert to voltage (Victron scaling = /10)\nlet V_batt = Number(raw) / 10;\n\n// Validate\nif (!isFinite(V_batt) || V_batt <= 0) {\n    node.warn(`Invalid voltage read: raw=${raw}`);\n    return null;\n}\n\n// Store globally so other flows can use it\nglobal.set(\"batt_voltage\", V_batt);\n\n// Optional: also pass it forward\nmsg.payload = {\n    batt_voltage: V_batt\n};\n\n// Show status\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: `${V_batt.toFixed(1)} V`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 760,
+        "wires": [
+            [
+                "e271109be2038086"
+            ]
+        ]
+    },
+    {
+        "id": "e271109be2038086",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "debug 39",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 600,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "50060e62d504075d",
+        "type": "inject",
+        "z": "5850d2cd77d6ea73",
+        "name": "Init site GoodWe mapping",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 340,
+        "y": 840,
+        "wires": [
+            [
+                "03f99a0e6062b763"
+            ]
+        ]
+    },
+    {
+        "id": "03f99a0e6062b763",
+        "type": "function",
+        "z": "5850d2cd77d6ea73",
+        "name": "Set global pv_rated_kW",
+        "func": "const cfg = global.get(\"site_config\") || {};\nconst pv_rated_kW = Number(cfg.goodwe_rated_kW) || 60;\nglobal.set(\"pv_rated_kW\", pv_rated_kW);\nglobal.set(\"goodwe_curtail_addr\", Number(cfg.goodwe_power_limit_address) || 293);\nglobal.set(\"goodwe_unit_id\", Number(cfg.goodwe_unit_id) || 1);\nglobal.set(\"goodwe_power_limit_scale\", Number(cfg.goodwe_power_limit_scale) || 1000);\nmsg.payload = {\n    pv_rated_kW,\n    goodwe_curtail_addr: global.get(\"goodwe_curtail_addr\"),\n    goodwe_unit_id: global.get(\"goodwe_unit_id\"),\n    goodwe_power_limit_scale: global.get(\"goodwe_power_limit_scale\")\n};\nnode.status({ fill:\"green\", shape:\"dot\", text:`GW rated=${pv_rated_kW}kW, limit reg=${global.get(\"goodwe_curtail_addr\")}` });\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 580,
+        "y": 840,
+        "wires": [
+            [
+                "884d7a65678793b6"
+            ]
+        ]
+    },
+    {
+        "id": "884d7a65678793b6",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "dbg pv_rated_kW",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 850,
+        "y": 840,
+        "wires": []
+    },
+    {
+        "id": "659da354cf412f82",
+        "type": "modbus-read",
+        "z": "5850d2cd77d6ea73",
+        "name": "soc",
+        "topic": "cerbo/soc",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "225",
+        "dataType": "HoldingRegister",
+        "adr": "259",
+        "quantity": "8",
+        "rate": "2000",
+        "rateUnit": "ms",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "7fdf9ab2099271c5",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 110,
+        "y": 380,
+        "wires": [
+            [
+                "f6614f4365ac0bb9",
+                "a0d9628a1a81bdc3"
+            ],
+            [
+                "19120ef8422f12ee"
+            ]
+        ]
+    },
+    {
+        "id": "cc2782273a6f80e0",
+        "type": "modbus-read",
+        "z": "5850d2cd77d6ea73",
+        "name": "Cerbo read block",
+        "topic": "cerbo/soc",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "100",
+        "dataType": "HoldingRegister",
+        "adr": "840",
+        "quantity": "1",
+        "rate": "2000",
+        "rateUnit": "ms",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "7fdf9ab2099271c5",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 210,
+        "y": 760,
+        "wires": [
+            [
+                "3db097b341bb6f23"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "e4ea6f4653983766",
+        "type": "modbus-read",
+        "z": "5850d2cd77d6ea73",
+        "name": "pv",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "100",
+        "dataType": "HoldingRegister",
+        "adr": "884",
+        "quantity": "12",
+        "rate": "2000",
+        "rateUnit": "ms",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "365ec1343d788f7f",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 161,
+        "y": 269,
+        "wires": [
+            [
+                "33c430f0bc7ab171",
+                "723a9fcc36c0b632"
+            ],
+            [
+                "cfdc664ff19d62b9"
+            ]
+        ]
+    },
+    {
+        "id": "4c05085435c34a53",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "Cerbo raw",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 390,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "c2afacd3ec9c15e2",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "Cerbo read error",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "true",
+        "targetType": "full",
+        "statusVal": "error.message",
+        "statusType": "msg",
+        "x": 400,
+        "y": 620,
+        "wires": []
+    },
+    {
+        "id": "04cb12b15ad186c4",
+        "type": "function",
+        "z": "5850d2cd77d6ea73",
+        "name": "Parse Cerbo -> telemetry",
+        "func": "// -------------------------------------------------\n// CERBO LOAD READING FUNCTION\n// Reads total AC load from Cerbo system service\n//\n// Modbus read node settings:\n// Unit ID: 100\n// FC3 Read Holding Registers\n// Address: 902\n// Quantity: 6\n//\n// Registers:\n// 902-903 = Load L1 power W\n// 904-905 = Load L2 power W\n// 906-907 = Load L3 power W\n// -------------------------------------------------\n\nconst arr = Array.isArray(msg.payload.data)\n    ? msg.payload.data\n    : Array.isArray(msg.payload)\n        ? msg.payload\n        : [];\n\n// Convert 2 x 16-bit registers to unsigned 32-bit\nfunction u32(high, low) {\n    high = Number(high) & 0xFFFF;\n    low = Number(low) & 0xFFFF;\n    return high * 65536 + low;\n}\n\n// Safety check\nif (arr.length < 6) {\n    node.status({\n        fill: \"red\",\n        shape: \"ring\",\n        text: `Load read error: expected 6 registers, got ${arr.length}`\n    });\n\n    return null;\n}\n\n// -------------------------------------------------\n// DECODE LOAD VALUES\n// -------------------------------------------------\n\nconst Load_L1_W = u32(arr[0], arr[1]); // 902-903\nconst Load_L2_W = u32(arr[2], arr[3]); // 904-905\nconst Load_L3_W = u32(arr[4], arr[5]); // 906-907\n\nconst Load_W = Load_L1_W + Load_L2_W + Load_L3_W;\nconst Load_kW = Load_W / 1000;\n\n// -------------------------------------------------\n// SAVE GLOBALLY\n// -------------------------------------------------\n\nconst now = Date.now();\n\nconst telem = global.get(\"telemetry\") || {};\n\ntelem.Load = {\n    L1_W: Load_L1_W,\n    L2_W: Load_L2_W,\n    L3_W: Load_L3_W,\n    W: Load_W,\n    kW: Load_kW,\n    updated_at: now\n};\n\nglobal.set(\"telemetry\", telem);\n\n// Optional easy global variables\nglobal.set(\"Load_W\", Load_W);\nglobal.set(\"Load_kW\", Load_kW);\n\n// -------------------------------------------------\n// OUTPUT\n// -------------------------------------------------\n\nmsg.payload = {\n    source: \"Cerbo\",\n    type: \"Load\",\n    Load: telem.Load,\n    load_W: Load_W,\n    load_kW: Load_kW,\n    raw: arr\n};\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: `Load ${Load_kW.toFixed(2)} kW`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 540,
+        "wires": [
+            [
+                "f23d42d271a3680c",
+                "20a525224c03f42f"
+            ]
+        ]
+    },
+    {
+        "id": "f23d42d271a3680c",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "Cerbo parsed",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.load_kW",
+        "statusType": "msg",
+        "x": 690,
+        "y": 540,
+        "wires": []
+    },
+    {
+        "id": "20a525224c03f42f",
+        "type": "link out",
+        "z": "5850d2cd77d6ea73",
+        "name": "link out 6",
+        "mode": "link",
+        "links": [
+            "2b4b379011df06f1",
+            "658e7d8d6cfe5172"
+        ],
+        "x": 532,
+        "y": 590,
+        "wires": []
+    },
+    {
+        "id": "bd5c1514f39a6419",
+        "type": "modbus-read",
+        "z": "5850d2cd77d6ea73",
+        "name": "Cerbo read load",
+        "topic": "cerbo/soc",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "100",
+        "dataType": "HoldingRegister",
+        "adr": "902",
+        "quantity": "6",
+        "rate": "2000",
+        "rateUnit": "ms",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "7fdf9ab2099271c5",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 150,
+        "y": 540,
+        "wires": [
+            [
+                "04cb12b15ad186c4",
+                "4c05085435c34a53"
+            ],
+            [
+                "c2afacd3ec9c15e2"
+            ]
+        ]
+    },
+    {
+        "id": "34d42fd6c41666f4",
+        "type": "modbus-read",
+        "z": "5850d2cd77d6ea73",
+        "name": "voltages",
+        "topic": "cerbo/soc",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "229",
+        "dataType": "HoldingRegister",
+        "adr": "3",
+        "quantity": "3",
+        "rate": "2000",
+        "rateUnit": "ms",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "7fdf9ab2099271c5",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 860,
+        "y": 440,
+        "wires": [
+            [
+                "9760217a436c4dc4"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "9760217a436c4dc4",
+        "type": "function",
+        "z": "5850d2cd77d6ea73",
+        "name": "Parse Cerbo -> telemetry",
+        "func": "// -------------------------------------------------\n// CERBO GRID / INPUT VOLTAGE READING FUNCTION\n//\n// Modbus read node:\n// Unit ID: VE.Bus service ID\n// FC3\n// Address: 3\n// Quantity: 3\n//\n// 3 = Input voltage L1 / 10\n// 4 = Input voltage L2 / 10\n// 5 = Input voltage L3 / 10\n// -------------------------------------------------\n\nconst arr = Array.isArray(msg.payload.data)\n    ? msg.payload.data\n    : Array.isArray(msg.payload)\n        ? msg.payload\n        : [];\n\nfunction validVoltage(v) {\n    const n = Number(v);\n    return Number.isFinite(n) && n > 0 ? n / 10 : null;\n}\n\nconst VL1 = validVoltage(arr[0]);\nconst VL2 = validVoltage(arr[1]);\nconst VL3 = validVoltage(arr[2]);\n\nconst voltages = [VL1, VL2, VL3].filter(v => v !== null);\n\nconst voltageReadingsOk = voltages.length > 0;\nconst Vmax = voltageReadingsOk ? Math.max(...voltages) : null;\n\nconst now = Date.now();\n\nconst telem = global.get(\"telemetry\") || {};\n\ntelem.Site = telem.Site || {};\n\ntelem.Site.VL1 = VL1;\ntelem.Site.VL2 = VL2;\ntelem.Site.VL3 = VL3;\ntelem.Site.Vmax = Vmax;\ntelem.Site.voltageReadingsOk = voltageReadingsOk;\ntelem.Site.voltageSource = \"cerbo_vebus_input\";\ntelem.Site.updated_at = now;\n\nglobal.set(\"telemetry\", telem);\n\nmsg.payload = {\n    source: \"Cerbo\",\n    type: \"GridVoltages\",\n    raw: arr,\n    Site: telem.Site,\n    VL1,\n    VL2,\n    VL3,\n    Vmax,\n    voltageReadingsOk\n};\n\nnode.status({\n    fill: voltageReadingsOk ? \"green\" : \"red\",\n    shape: voltageReadingsOk ? \"dot\" : \"ring\",\n    text: voltageReadingsOk\n        ? `VL1 ${VL1}V | VL2 ${VL2}V | VL3 ${VL3}V | Vmax ${Vmax}V`\n        : \"Voltage read error\"\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1070,
+        "y": 420,
+        "wires": [
+            [
+                "822efbee5d031e96",
+                "d948251f67644625"
+            ]
+        ]
+    },
+    {
+        "id": "822efbee5d031e96",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "debug 11",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1320,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "d948251f67644625",
+        "type": "link out",
+        "z": "5850d2cd77d6ea73",
+        "name": "link out 8",
+        "mode": "link",
+        "links": [
+            "658e7d8d6cfe5172"
+        ],
+        "x": 1215,
+        "y": 380,
+        "wires": []
+    },
+    {
+        "id": "5182a694247ff0ea",
+        "type": "modbus-read",
+        "z": "5850d2cd77d6ea73",
+        "name": "powerlimit",
+        "topic": "",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": false,
+        "showWarnings": true,
+        "unitid": "100",
+        "dataType": "HoldingRegister",
+        "adr": "1056",
+        "quantity": "2",
+        "rate": "2000",
+        "rateUnit": "ms",
+        "delayOnStart": false,
+        "enableDeformedMessages": false,
+        "startDelayTime": "",
+        "server": "365ec1343d788f7f",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 960,
+        "y": 600,
+        "wires": [
+            [
+                "25cb6dea6f9ee376"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "25cb6dea6f9ee376",
+        "type": "function",
+        "z": "5850d2cd77d6ea73",
+        "name": "function 1",
+        "func": "let hi = msg.payload[0];\nlet lo = msg.payload[1];\n\nlet powerLimit = (hi << 16) | lo;\n\nmsg.payload = powerLimit;\n\nflow.set(\"companyPowerLimit\", powerLimit);\n\nreturn msg;\n",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1120,
+        "y": 680,
+        "wires": [
+            [
+                "f00a231b22bc6f66"
+            ]
+        ]
+    },
+    {
+        "id": "f00a231b22bc6f66",
+        "type": "debug",
+        "z": "5850d2cd77d6ea73",
+        "name": "debug 1",
+        "active": false,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "false",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1320,
+        "y": 600,
+        "wires": []
+    },
+    {
+        "id": "51a5853b195cd76b",
+        "type": "tab",
+        "label": "EMS Event Logger",
+        "disabled": false,
+        "info": "Import this tab. Use Link Out nodes from other flows to send messages into FLOW LOGGER IN. Status changes and catchable errors are converted to frontend-friendly events and published to ems/events, and also appended to events.log."
+    },
+    {
+        "id": "658e7d8d6cfe5172",
+        "type": "link in",
+        "z": "51a5853b195cd76b",
+        "name": "FLOW LOGGER IN",
+        "links": [
+            "068c5c1e207394f3",
+            "20a525224c03f42f",
+            "35069c1e353e860c",
+            "35adb96eb301631b",
+            "48eb34365aa889ed",
+            "80317711de6c1f4d",
+            "996d7c2777bda1f5",
+            "9b91693748af9248",
+            "a422d5e4ac9598ab",
+            "a5a0080aefc06239",
+            "d948251f67644625"
+        ],
+        "x": 120,
+        "y": 120,
+        "wires": [
+            [
+                "3145578c4e2bd7e7"
+            ]
+        ]
+    },
+    {
+        "id": "3145578c4e2bd7e7",
+        "type": "function",
+        "z": "51a5853b195cd76b",
+        "name": "Format message event",
+        "func": "function num(v) {\nconst n = Number(v);\nreturn Number.isFinite(n) ? n : null;\n}\n\nfunction firstValid(values) {\nfor (const v of values) {\nconst n = num(v);\nif (n !== null) return n;\n}\nreturn null;\n}\n\nfunction firstText(values) {\nfor (const v of values) {\nif (v !== undefined && v !== null && String(v).trim() !== \"\") {\nreturn String(v);\n}\n}\nreturn null;\n}\n\nfunction maxValid(values) {\nconst nums = values\n.map(v => num(v))\n.filter(v => v !== null);\n\nreturn nums.length ? Math.max(...nums) : null;\n}\n\nfunction pickDevice(topic, payload) {\nif (payload && typeof payload === \"object\" && payload.source) {\nconst source = String(payload.source).toLowerCase();\n\nif (source.includes(\"goodwe\")) return \"GoodWe Inverter\";\nif (source.includes(\"cerbo\")) return \"Cerbo\";\nif (source.includes(\"ems\")) return \"EMS\";\n\nreturn String(payload.source);\n}\n\nif (!topic) return \"EMS\";\nif (topic.startsWith(\"cerbo/\")) return \"Cerbo\";\nif (topic.startsWith(\"goodwe/\")) return \"GoodWe Inverter\";\nif (topic.startsWith(\"ems/\")) return \"EMS\";\n\nreturn topic.split(\"/\")[0];\n}\n\nconst topic = msg.topic || \"\";\nconst payload = msg.payload || {};\nconst device = pickDevice(topic, payload);\n\nconst telem = global.get(\"telemetry\") || {};\nconst lastCommand = global.get(\"last_command\") || {};\nconst lastSet = lastCommand.Set || {};\n\n// PV in kW\nconst pv_kW = firstValid([\npayload.pv_kW,\npayload.PV && payload.PV.kW,\npayload.PV && payload.PV.kW_avail,\npayload.telemetry && payload.telemetry.kW_avail,\n\ntelem.PV && telem.PV.kW,\ntelem.PV && telem.PV.kW_avail\n]);\n\n// Load in kW\nconst load_kW = firstValid([\npayload.load_kW,\npayload.Load && payload.Load.kW,\n\ntelem.Load && telem.Load.kW\n]);\n\n// Battery SoC\nconst soc = firstValid([\npayload.soc_pct,\npayload.SoC_pct,\npayload.Batt && payload.Batt.SoC_pct,\n\ntelem.Batt && telem.Batt.SoC_pct\n]);\n\n// First try to read direct Vmax\nlet Vmax = firstValid([\npayload.Vmax,\npayload.V_max,\npayload.vmax,\npayload.max_voltage,\npayload.MaxVoltage,\n\npayload.SiteProtection && payload.SiteProtection.Vmax,\npayload.SiteProtection && payload.SiteProtection.regularVoltage,\n\npayload.EDL && payload.EDL.Vmax,\npayload.Grid && payload.Grid.Vmax,\n\ntelem.Vmax,\ntelem.V_max,\ntelem.max_voltage,\n\ntelem.SiteProtection && telem.SiteProtection.Vmax,\ntelem.SiteProtection && telem.SiteProtection.regularVoltage,\n\ntelem.EDL && telem.EDL.Vmax,\ntelem.Grid && telem.Grid.Vmax,\n\nlastCommand.Vmax,\nlastCommand.SiteProtection && lastCommand.SiteProtection.Vmax,\nlastCommand.SiteProtection && lastCommand.SiteProtection.regularVoltage\n]);\n\n// If Vmax was not directly found, calculate it from phase voltages\nif (Vmax === null) {\nVmax = maxValid([\npayload.V1,\npayload.V2,\npayload.V3,\n\npayload.L1,\npayload.L2,\npayload.L3,\n\npayload.VL1,\npayload.VL2,\npayload.VL3,\n\npayload.SiteProtection && payload.SiteProtection.V1,\npayload.SiteProtection && payload.SiteProtection.V2,\npayload.SiteProtection && payload.SiteProtection.V3,\n\npayload.EDL && payload.EDL.V1,\npayload.EDL && payload.EDL.V2,\npayload.EDL && payload.EDL.V3,\n\npayload.EDL && payload.EDL.VL1,\npayload.EDL && payload.EDL.VL2,\npayload.EDL && payload.EDL.VL3,\n\ntelem.V1,\ntelem.V2,\ntelem.V3,\n\ntelem.SiteProtection && telem.SiteProtection.V1,\ntelem.SiteProtection && telem.SiteProtection.V2,\ntelem.SiteProtection && telem.SiteProtection.V3,\n\ntelem.EDL && telem.EDL.V1,\ntelem.EDL && telem.EDL.V2,\ntelem.EDL && telem.EDL.V3,\n\ntelem.EDL && telem.EDL.VL1,\ntelem.EDL && telem.EDL.VL2,\ntelem.EDL && telem.EDL.VL3,\n\nlastCommand.SiteProtection && lastCommand.SiteProtection.V1,\nlastCommand.SiteProtection && lastCommand.SiteProtection.V2,\nlastCommand.SiteProtection && lastCommand.SiteProtection.V3\n]);\n}\n\n// Save last valid Vmax\nif (Vmax !== null) {\nglobal.set(\"last_Vmax\", Vmax);\n} else {\nVmax = global.get(\"last_Vmax\") ?? null;\n}\n\n// EMS decision\nconst decision = firstText([\npayload.State,\npayload.state,\npayload.decision,\npayload.command,\n\nlastCommand.State,\nlastCommand.state,\nlastCommand.decision,\nlastCommand.command\n]);\n\n// Export setpoint\nconst export_kW = firstValid([\npayload.Set && payload.Set.Export_kW,\nlastSet.Export_kW\n]);\n\nconst snapshot = {\npv_kW: pv_kW,\nload_kW: load_kW,\nsoc: soc,\nVmax: Vmax,\ndecision: decision,\nexport_kW: export_kW\n};\n\nconst entry = {\ntimestamp: Date.now(),\nlevel: \"info\",\ndevice: device,\nfield: \"snapshot\",\nvalue: snapshot,\nmessage: `EMS snapshot: PV=${pv_kW} kW, Load=${load_kW} kW, SoC=${soc}%, Vmax=${Vmax} V, Decision=${decision}, Export=${export_kW} kW`\n};\n\nconst mqttMsg = {\ntopic: \"ems/events\",\npayload: entry\n};\n\nconst fileMsg = {\npayload: JSON.stringify(entry)\n};\n\nreturn [mqttMsg, fileMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 120,
+        "wires": [
+            [
+                "059f71630d388ed4",
+                "be428a8e613598c9"
+            ],
+            [
+                "4c9d6af2ab55082a"
+            ]
+        ]
+    },
+    {
+        "id": "f8c33e28cc5131c6",
+        "type": "status",
+        "z": "51a5853b195cd76b",
+        "name": "All status changes",
+        "scope": [],
+        "x": 130,
+        "y": 220,
+        "wires": [
+            [
+                "1f07c78360dad0ec"
+            ]
+        ]
+    },
+    {
+        "id": "1f07c78360dad0ec",
+        "type": "function",
+        "z": "51a5853b195cd76b",
+        "name": "Format status event",
+        "func": "const s = msg.status || {};\nconst source = s.source || {};\nconst device =\n    source.name ||\n    source.id ||\n    source.type ||\n    \"Node-RED Node\";\n\nconst text = s.text || \"status update\";\nconst fill = s.fill || \"\";\nconst shape = s.shape || \"\";\n\nlet level = \"info\";\nif (fill === \"yellow\") level = \"warning\";\nif (fill === \"red\") level = \"alarm\";\n\nconst entry = {\n    timestamp: Date.now(),\n    time: new Date().toISOString(),\n    level: level,\n    device: device,\n    field: \"status\",\n    value: text,\n    message: `${device} status: ${text}${fill ? ` (${fill}${shape ? \",\" + shape : \"\"})` : \"\"}`\n};\n\nconst mqttMsg = {\n    topic: \"ems/events\",\n    payload: entry\n};\n\nconst fileMsg = {\n    payload: JSON.stringify(entry)\n};\n\nreturn [mqttMsg, fileMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 355,
+        "y": 220,
+        "wires": [
+            [
+                "059f71630d388ed4",
+                "be428a8e613598c9"
+            ],
+            [
+                "4c9d6af2ab55082a"
+            ]
+        ]
+    },
+    {
+        "id": "d38efaa08bda63c9",
+        "type": "catch",
+        "z": "51a5853b195cd76b",
+        "name": "All catchable errors",
+        "scope": [],
+        "uncaught": false,
+        "x": 135,
+        "y": 320,
+        "wires": [
+            [
+                "1afe1aca5b98206c"
+            ]
+        ]
+    },
+    {
+        "id": "1afe1aca5b98206c",
+        "type": "function",
+        "z": "51a5853b195cd76b",
+        "name": "Format error event",
+        "func": "const err = msg.error || {};\nconst src = err.source || {};\n\nconst device =\n    src.name ||\n    src.id ||\n    src.type ||\n    \"Node-RED Node\";\n\nconst message =\n    err.message ||\n    msg.message ||\n    \"Unknown error\";\n\nconst entry = {\n    timestamp: Date.now(),\n    time: new Date().toISOString(),\n    level: \"alarm\",\n    device: device,\n    field: \"error\",\n    value: message,\n    message: `${device} error: ${message}`\n};\n\nconst mqttMsg = {\n    topic: \"ems/events\",\n    payload: entry\n};\n\nconst fileMsg = {\n    payload: JSON.stringify(entry)\n};\n\nreturn [mqttMsg, fileMsg];",
+        "outputs": 2,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 350,
+        "y": 320,
+        "wires": [
+            [
+                "059f71630d388ed4",
+                "be428a8e613598c9"
+            ],
+            [
+                "4c9d6af2ab55082a"
+            ]
+        ]
+    },
+    {
+        "id": "059f71630d388ed4",
+        "type": "mqtt out",
+        "z": "51a5853b195cd76b",
+        "name": "Publish to ems/events",
+        "topic": "ems/events",
+        "qos": "",
+        "retain": "false",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "113256cc0e513b0e",
+        "x": 680,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "4c9d6af2ab55082a",
+        "type": "file",
+        "z": "51a5853b195cd76b",
+        "name": "Append to events.log",
+        "filename": "/home/sami/Desktop/ems/ems-backend/data/events.log",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "utf8",
+        "x": 670,
+        "y": 280,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "be428a8e613598c9",
+        "type": "debug",
+        "z": "51a5853b195cd76b",
+        "name": "Event preview",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 665,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "00196a0417634afe",
+        "type": "tab",
+        "label": "EMS Backend Subscriptions",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "55d07fc9d6cf785e",
+        "type": "mqtt in",
+        "z": "00196a0417634afe",
+        "name": "Subscribe ems/devices",
+        "topic": "ems/devices",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ems_backend_subs_v1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 100,
+        "wires": [
+            [
+                "099d247f3f8e9c81"
+            ]
+        ]
+    },
+    {
+        "id": "099d247f3f8e9c81",
+        "type": "function",
+        "z": "00196a0417634afe",
+        "name": "Parse + Save ems/devices",
+        "func": "let data = msg.payload;\nif (typeof data === 'string') { try { data = JSON.parse(data); } catch (e) { node.status({fill:'red',shape:'ring',text:'Invalid ems/devices JSON'}); node.error('Invalid JSON on ems/devices', msg); return null; } }\nif (!Array.isArray(data)) { node.status({fill:'red',shape:'ring',text:'ems/devices not array'}); node.error('ems/devices payload must be an array', msg); return null; }\nconst byId = {}; const byType = {};\nfor (const d of data) { if (!d || typeof d !== 'object') continue; if (d.id) byId[d.id] = d; const t = d.type || 'unknown'; if (!byType[t]) byType[t] = []; byType[t].push(d); }\nglobal.set('ems_devices', data); global.set('ems_devices_by_id', byId); global.set('ems_devices_by_type', byType);\nlet telemetry = global.get('telemetry') || {}; telemetry.ems_devices = data; global.set('telemetry', telemetry);\nmsg.payload = { saved:true, topic:'ems/devices', count:data.length, byIdKeys:Object.keys(byId) }; node.status({fill:'green',shape:'dot',text:`devices=${data.length}`}); return msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 470,
+        "y": 100,
+        "wires": [
+            [
+                "a190e6770324ef1b"
+            ]
+        ]
+    },
+    {
+        "id": "a190e6770324ef1b",
+        "type": "debug",
+        "z": "00196a0417634afe",
+        "name": "Debug ems/devices",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "\"ems/devices saved\"",
+        "statusType": "jsonata",
+        "x": 760,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "70d10d7ba50ee990",
+        "type": "mqtt in",
+        "z": "00196a0417634afe",
+        "name": "Subscribe ems/system",
+        "topic": "ems/system",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ems_backend_subs_v1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 180,
+        "wires": [
+            [
+                "b75a6407447bee40"
+            ]
+        ]
+    },
+    {
+        "id": "b75a6407447bee40",
+        "type": "function",
+        "z": "00196a0417634afe",
+        "name": "Parse + Save ems/system",
+        "func": "let s = msg.payload;\nif (typeof s === 'string') { try { s = JSON.parse(s); } catch (e) { node.status({fill:'red',shape:'ring',text:'Invalid ems/system JSON'}); node.error('Invalid JSON on ems/system', msg); return null; } }\nif (!s || typeof s !== 'object' || Array.isArray(s)) { node.status({fill:'red',shape:'ring',text:'ems/system not object'}); node.error('ems/system payload must be an object', msg); return null; }\nglobal.set('ems_system', s); global.set('solar', s.solar || {}); global.set('battery', s.battery || {}); global.set('grid', s.grid || {}); global.set('generator', s.generator || {}); global.set('loads', s.loads || {}); global.set('ems_timestamp', s.timestamp || Date.now());\nif (s.grid && typeof s.grid.power !== 'undefined') global.set('grid_power_kW', Number(s.grid.power));\nif (s.battery && typeof s.battery.power !== 'undefined') global.set('battery_power_kW', Number(s.battery.power));\nif (s.battery && typeof s.battery.soc !== 'undefined') global.set('battery_soc_pct', Number(s.battery.soc));\nif (s.solar && typeof s.solar.power !== 'undefined') global.set('solar_power_kW', Number(s.solar.power));\nif (s.loads && typeof s.loads.power !== 'undefined') global.set('loads_power_kW', Number(s.loads.power));\nlet telemetry = global.get('telemetry') || {}; telemetry.ems_system = s; global.set('telemetry', telemetry);\nmsg.payload = { saved:true, topic:'ems/system', solar:s.solar, battery:s.battery, grid:s.grid, generator:s.generator, loads:s.loads, timestamp:s.timestamp }; node.status({fill:'green',shape:'dot',text:`solar=${s?.solar?.power ?? '?'} battery=${s?.battery?.power ?? '?'}`}); return msg;",
+        "outputs": 1,
+        "x": 460,
+        "y": 180,
+        "wires": [
+            [
+                "a10ea339f80e89f0"
+            ]
+        ]
+    },
+    {
+        "id": "a10ea339f80e89f0",
+        "type": "debug",
+        "z": "00196a0417634afe",
+        "name": "Debug ems/system",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "\"ems/system saved\"",
+        "statusType": "jsonata",
+        "x": 750,
+        "y": 180,
+        "wires": []
+    },
+    {
+        "id": "db93ab72946aaa3c",
+        "type": "mqtt in",
+        "z": "00196a0417634afe",
+        "name": "Subscribe devices/+/data",
+        "topic": "devices/+/data",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ems_backend_subs_v1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 260,
+        "wires": [
+            [
+                "2a13c0d06266ca36"
+            ]
+        ]
+    },
+    {
+        "id": "2a13c0d06266ca36",
+        "type": "function",
+        "z": "00196a0417634afe",
+        "name": "Parse + Save device data",
+        "func": "let d = msg.payload;\nif (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { node.status({fill:'red',shape:'ring',text:'Invalid device data JSON'}); node.error('Invalid JSON on device data topic', msg); return null; } }\nif (!d || typeof d !== 'object' || Array.isArray(d)) { node.status({fill:'red',shape:'ring',text:'device data not object'}); node.error('device data payload must be an object', msg); return null; }\nconst topic = msg.topic || ''; const parts = topic.split('/'); const deviceKey = parts.length >= 3 ? parts[1] : topic;\nconst byTopic = global.get('device_data') || {}; const byName = global.get('device_data_by_name') || {};\nbyTopic[topic] = d; byName[deviceKey] = d;\nglobal.set('device_data', byTopic); global.set('device_data_by_name', byName); global.set('last_device_topic', topic); global.set('last_device_data', d);\nlet telemetry = global.get('telemetry') || {}; telemetry.device_data = byName; global.set('telemetry', telemetry);\nmsg.payload = { saved:true, topic, deviceKey, value:d }; node.status({fill:'green',shape:'dot',text:deviceKey}); return msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 260,
+        "wires": [
+            [
+                "784e0431f9a19f1e"
+            ]
+        ]
+    },
+    {
+        "id": "784e0431f9a19f1e",
+        "type": "debug",
+        "z": "00196a0417634afe",
+        "name": "Debug device data",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "\"device data saved\"",
+        "statusType": "jsonata",
+        "x": 740,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "83fa4f845107bdef",
+        "type": "mqtt in",
+        "z": "00196a0417634afe",
+        "name": "Subscribe user_preferences",
+        "topic": "user_preferences",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ems_backend_subs_v1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 340,
+        "wires": [
+            [
+                "5cc3cc7e8c0c179f"
+            ]
+        ]
+    },
+    {
+        "id": "5cc3cc7e8c0c179f",
+        "type": "function",
+        "z": "00196a0417634afe",
+        "name": "Parse + Save user_preferences",
+        "func": "let p = msg.payload;\nif (typeof p === 'string') { try { p = JSON.parse(p); } catch (e) { node.status({fill:'red',shape:'ring',text:'Invalid user prefs JSON'}); node.error('Invalid JSON on user_preferences', msg); return null; } }\nif (!p || typeof p !== 'object' || Array.isArray(p)) { node.status({fill:'red',shape:'ring',text:'prefs not object'}); node.error('user_preferences payload must be an object', msg); return null; }\nglobal.set('user_preferences', p); if (typeof p.batteryMinSoc !== 'undefined') global.set('batteryMinSoc', Number(p.batteryMinSoc)); if (typeof p.batteryMaxSoc !== 'undefined') global.set('batteryMaxSoc', Number(p.batteryMaxSoc)); if (typeof p.gridExportLimit !== 'undefined') global.set('gridExportLimit', Number(p.gridExportLimit)); if (typeof p.generatorStartSoc !== 'undefined') global.set('generatorStartSoc', Number(p.generatorStartSoc)); if (p.alerts && typeof p.alerts === 'object') global.set('alerts', p.alerts);\nlet telemetry = global.get('telemetry') || {}; telemetry.user_preferences = p; global.set('telemetry', telemetry);\nmsg.payload = { saved:true, topic:'user_preferences', value:p }; node.status({fill:'green',shape:'dot',text:'user_preferences saved'}); return msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 480,
+        "y": 340,
+        "wires": [
+            [
+                "8fa926a44ab4c5de"
+            ]
+        ]
+    },
+    {
+        "id": "8fa926a44ab4c5de",
+        "type": "debug",
+        "z": "00196a0417634afe",
+        "name": "Debug user_preferences",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "\"user_preferences saved\"",
+        "statusType": "jsonata",
+        "x": 790,
+        "y": 340,
+        "wires": []
+    },
+    {
+        "id": "9aa0b3d7b9e8f6ee",
+        "type": "mqtt in",
+        "z": "00196a0417634afe",
+        "name": "Subscribe ems/devices/add",
+        "topic": "ems/devices/add",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ems_backend_subs_v1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 170,
+        "y": 420,
+        "wires": [
+            [
+                "9fad79031b1897a3"
+            ]
+        ]
+    },
+    {
+        "id": "9fad79031b1897a3",
+        "type": "function",
+        "z": "00196a0417634afe",
+        "name": "Handle ems/devices/add",
+        "func": "let d = msg.payload; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { node.error('Invalid JSON on ems/devices/add', msg); return null; } } if (!d || typeof d !== 'object' || Array.isArray(d)) return null;\nlet devices = global.get('ems_devices') || []; const idx = devices.findIndex(x => x && x.id === d.id); if (idx >= 0) devices[idx] = { ...devices[idx], ...d }; else devices.push(d);\nconst byId = {}; const byType = {}; for (const item of devices) { if (!item || typeof item !== 'object') continue; if (item.id) byId[item.id] = item; const t = item.type || 'unknown'; if (!byType[t]) byType[t] = []; byType[t].push(item); }\nglobal.set('ems_devices', devices); global.set('ems_devices_by_id', byId); global.set('ems_devices_by_type', byType); global.set('ems_device_last_add', d);\nmsg.payload = { saved:true, added:d, count:devices.length }; node.status({fill:'green',shape:'dot',text:`added ${d.id || ''}`}); return msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 450,
+        "y": 420,
+        "wires": [
+            [
+                "415f1008cd859caa"
+            ]
+        ]
+    },
+    {
+        "id": "415f1008cd859caa",
+        "type": "debug",
+        "z": "00196a0417634afe",
+        "name": "Debug ems/devices/add",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "\"device add handled\"",
+        "statusType": "jsonata",
+        "x": 750,
+        "y": 420,
+        "wires": []
+    },
+    {
+        "id": "63aa159a914950dd",
+        "type": "mqtt in",
+        "z": "00196a0417634afe",
+        "name": "Subscribe ems/devices/remove",
+        "topic": "ems/devices/remove",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ems_backend_subs_v1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 180,
+        "y": 500,
+        "wires": [
+            [
+                "16995672141280b6"
+            ]
+        ]
+    },
+    {
+        "id": "16995672141280b6",
+        "type": "function",
+        "z": "00196a0417634afe",
+        "name": "Handle ems/devices/remove",
+        "func": "let d = msg.payload; if (typeof d === 'string') { try { d = JSON.parse(d); } catch (e) { node.error('Invalid JSON on ems/devices/remove', msg); return null; } } if (!d || typeof d !== 'object' || Array.isArray(d) || !d.id) return null;\nlet devices = global.get('ems_devices') || []; devices = devices.filter(x => !(x && x.id === d.id));\nconst byId = {}; const byType = {}; for (const item of devices) { if (!item || typeof item !== 'object') continue; if (item.id) byId[item.id] = item; const t = item.type || 'unknown'; if (!byType[t]) byType[t] = []; byType[t].push(item); }\nglobal.set('ems_devices', devices); global.set('ems_devices_by_id', byId); global.set('ems_devices_by_type', byType); global.set('ems_device_last_remove', d);\nmsg.payload = { saved:true, removed:d.id, count:devices.length }; node.status({fill:'yellow',shape:'dot',text:`removed ${d.id}`}); return msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 460,
+        "y": 500,
+        "wires": [
+            [
+                "0c882a997d0d88e7"
+            ]
+        ]
+    },
+    {
+        "id": "0c882a997d0d88e7",
+        "type": "debug",
+        "z": "00196a0417634afe",
+        "name": "Debug ems/devices/remove",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "\"device remove handled\"",
+        "statusType": "jsonata",
+        "x": 780,
+        "y": 500,
+        "wires": []
+    },
+    {
+        "id": "338ab37e096393bc",
+        "type": "mqtt in",
+        "z": "00196a0417634afe",
+        "name": "Subscribe ems/config",
+        "topic": "ems/config",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ems_backend_subs_v1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 160,
+        "y": 580,
+        "wires": [
+            [
+                "c93ba2221658e83e"
+            ]
+        ]
+    },
+    {
+        "id": "c93ba2221658e83e",
+        "type": "function",
+        "z": "00196a0417634afe",
+        "name": "Parse + Save ems/config",
+        "func": "let c = msg.payload;\nif (typeof c === 'string') { try { c = JSON.parse(c); } catch (e) { node.status({fill:'red',shape:'ring',text:'Invalid ems/config JSON'}); node.error('Invalid JSON on ems/config', msg); return null; } }\nif (!c || typeof c !== 'object' || Array.isArray(c)) { node.status({fill:'red',shape:'ring',text:'ems/config not object'}); node.error('ems/config payload must be an object', msg); return null; }\nglobal.set('ems_config', c); let telemetry = global.get('telemetry') || {}; telemetry.ems_config = c; global.set('telemetry', telemetry);\nmsg.payload = { saved:true, topic:'ems/config', keys:Object.keys(c) }; node.status({fill:'green',shape:'dot',text:`config keys=${Object.keys(c).length}`}); return msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 440,
+        "y": 580,
+        "wires": [
+            [
+                "5b08d1326cfa0e4b"
+            ]
+        ]
+    },
+    {
+        "id": "5b08d1326cfa0e4b",
+        "type": "debug",
+        "z": "00196a0417634afe",
+        "name": "Debug ems/config",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "\"ems/config saved\"",
+        "statusType": "jsonata",
+        "x": 730,
+        "y": 580,
+        "wires": []
+    },
+    {
+        "id": "00a818f6c916d5fe",
+        "type": "inject",
+        "z": "00196a0417634afe",
+        "name": "Read All Saved Globals",
+        "props": [],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 170,
+        "y": 680,
+        "wires": [
+            [
+                "b6b9a73f12bd04e8"
+            ]
+        ]
+    },
+    {
+        "id": "b6b9a73f12bd04e8",
+        "type": "function",
+        "z": "00196a0417634afe",
+        "name": "Read Globals",
+        "func": "msg.payload = { ems_devices: global.get('ems_devices'), ems_devices_by_id: global.get('ems_devices_by_id'), ems_devices_by_type: global.get('ems_devices_by_type'), ems_system: global.get('ems_system'), solar: global.get('solar'), battery: global.get('battery'), grid: global.get('grid'), generator: global.get('generator'), loads: global.get('loads'), user_preferences: global.get('user_preferences'), ems_config: global.get('ems_config'), device_data_by_name: global.get('device_data_by_name'), batteryMinSoc: global.get('batteryMinSoc'), batteryMaxSoc: global.get('batteryMaxSoc'), gridExportLimit: global.get('gridExportLimit'), generatorStartSoc: global.get('generatorStartSoc') };\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 420,
+        "y": 680,
+        "wires": [
+            [
+                "e106c71fcdea4eb8"
+            ]
+        ]
+    },
+    {
+        "id": "e106c71fcdea4eb8",
+        "type": "debug",
+        "z": "00196a0417634afe",
+        "name": "Debug all globals",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "x": 690,
+        "y": 680,
+        "wires": []
+    },
+    {
+        "id": "a5f8a647b1b45662",
+        "type": "mqtt in",
+        "z": "00196a0417634afe",
+        "name": "Subscribe ems/devices/Generator",
+        "topic": "ems/devices/Generator",
+        "qos": "0",
+        "datatype": "auto-detect",
+        "broker": "broker_ems_backend_subs_v1",
+        "nl": false,
+        "rap": true,
+        "rh": 0,
+        "inputs": 0,
+        "x": 190,
+        "y": 760,
+        "wires": [
+            [
+                "82a4053a896c173f"
+            ]
+        ]
+    },
+    {
+        "id": "82a4053a896c173f",
+        "type": "function",
+        "z": "00196a0417634afe",
+        "name": "Parse + Save Generator command",
+        "func": "let d = msg.payload;\n\n// parse JSON if needed\nif (typeof d === \"string\") {\n    try {\n        d = JSON.parse(d);\n    } catch (e) {\n        node.status({ fill: \"red\", shape: \"ring\", text: \"invalid Generator JSON\" });\n        node.error(\"Invalid JSON on ems/devices/Generator\", msg);\n        return null;\n    }\n}\n\nif (!d || typeof d !== \"object\" || Array.isArray(d)) {\n    node.status({ fill: \"red\", shape: \"ring\", text: \"Generator payload not object\" });\n    node.error(\"ems/devices/Generator payload must be an object\", msg);\n    return null;\n}\n\nconst start = Number(d.start);\nconst stop  = Number(d.stop);\n\nlet enabledgen = global.get(\"enabledgen\");\nlet changed = false;\n\nif (start === 1 && stop === 0) {\n    enabledgen = true;\n    changed = true;\n} else if (start === 0 && stop === 1) {\n    enabledgen = false;\n    changed = true;\n}\n\n// save raw generator command too\nglobal.set(\"generator_command\", d);\n\nif (changed) {\n    global.set(\"enabledgen\", enabledgen);\n}\n\nlet telemetry = global.get(\"telemetry\") || {};\ntelemetry.generator_command = d;\ntelemetry.enabledgen = enabledgen;\nglobal.set(\"telemetry\", telemetry);\n\nmsg.payload = {\n    saved: true,\n    topic: \"ems/devices/Generator\",\n    start,\n    stop,\n    enabledgen\n};\n\nnode.status({\n    fill: enabledgen ? \"green\" : \"yellow\",\n    shape: \"dot\",\n    text: `enabledgen=${enabledgen}`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 500,
+        "y": 760,
+        "wires": [
+            [
+                "2f7cf362663f2be1"
+            ]
+        ]
+    },
+    {
+        "id": "2f7cf362663f2be1",
+        "type": "debug",
+        "z": "00196a0417634afe",
+        "name": "Debug Generator command",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "\"generator command saved\"",
+        "statusType": "jsonata",
+        "x": 790,
+        "y": 760,
+        "wires": []
+    },
+    {
+        "id": "6a258f05d8f0216a",
+        "type": "tab",
+        "label": "EMS Setpoints Publish",
+        "disabled": false,
+        "info": "Reads global.last_command and global.telemetry, calculates frontend-friendly grid and battery setpoints, saves them back into global.last_command.Set, and publishes to ems/setpoints. Positive grid = export, negative grid = import. Positive battery = charge, negative battery = discharge."
+    },
+    {
+        "id": "6b7373e7cd01b00a",
+        "type": "inject",
+        "z": "6a258f05d8f0216a",
+        "name": "Publish setpoints every 2s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 120,
+        "wires": [
+            [
+                "5f252560babd7186"
+            ]
+        ]
+    },
+    {
+        "id": "5f252560babd7186",
+        "type": "function",
+        "z": "6a258f05d8f0216a",
+        "name": "Read last_command + telemetry",
+        "func": "const cmd = global.get(\"last_command\") || null;\nconst telemetry = global.get(\"telemetry\") || {};\n\nif (!cmd || typeof cmd !== \"object\") {\n    node.status({ fill: \"grey\", shape: \"ring\", text: \"No global.last_command\" });\n    return null;\n}\n\nmsg.payload = {\n    command: cmd,\n    telemetry\n};\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 430,
+        "y": 120,
+        "wires": [
+            [
+                "63fec186e7616ae0"
+            ]
+        ]
+    },
+    {
+        "id": "63fec186e7616ae0",
+        "type": "function",
+        "z": "6a258f05d8f0216a",
+        "name": "Calculate grid + battery setpoints",
+        "func": "// It reads the output of your existing EMS logic from global.last_command.\n// Then it adds calculated frontend-friendly setpoints and publishes them.\n\nconst input = msg.payload || {};\nconst cmd = input.command || {};\nconst telemetry = input.telemetry || {};\nconst set = cmd.Set || {};\n\nconst PV = telemetry.PV || {};\nconst Load = telemetry.Load || {};\nconst Batt = telemetry.Batt || {};\nconst EDL = telemetry.EDL || {};\nconst Gen = telemetry.Gen || {};\n\nfunction num(v, d = 0) {\n    const n = Number(v);\n    return Number.isFinite(n) ? n : d;\n}\n\nfunction round3(v) {\n    return Number(num(v).toFixed(3));\n}\n\n// -----------------------------\n// 1) READ LIVE VALUES\n// -----------------------------\nconst pv_kW = num(PV.kW_avail);\nconst load_kW = num(Load.kW);\nconst soc_pct = num(Batt.SoC_pct);\nconst V_batt = num(Batt.V_batt || Batt.V || Batt.voltage || global.get(\"batt_voltage\"));\n\nconst battChgMax_kW = num(Batt.kW_chg_max);\nconst battDisMax_kW = num(Batt.kW_dis_max);\nconst exportCap_kW = num(EDL.export_cap_kW);\nconst importCap_kW = num(EDL.import_cap_kW);\n\nconst p_excess_kW = pv_kW - load_kW;\n\n// -----------------------------\n// 2) READ EXISTING EMS COMMANDS\n// -----------------------------\n// Your current EMS already calculates these:\n// Set.Export_kW: positive export, negative import\n// Set.Batt_kW: positive charge, negative discharge\n// Set.PV_limit_kW: curtailment target when needed\n\nconst existing_Export_kW = num(set.Export_kW);\nconst existing_Batt_kW = num(set.Batt_kW);\n\nlet existing_PV_limit_kW = null;\nif (set.PV_limit_kW !== null && set.PV_limit_kW !== undefined && set.PV_limit_kW !== \"\") {\n    existing_PV_limit_kW = num(set.PV_limit_kW);\n}\n\n// -----------------------------\n// 3) CALCULATE SETPOINTS\n// -----------------------------\n// Grid exchange setpoint:\n// + = export to grid / EDL\n// - = import from grid / EDL\n// 0 = no exchange\nconst grid_exchange_setpoint_kW = existing_Export_kW;\n\n// Battery power setpoint:\n// + = charge\n// - = discharge\n// 0 = idle\nconst battery_power_setpoint_kW = existing_Batt_kW;\n\n// Battery current setpoint:\n// + = charging current\n// - = discharging current\nlet battery_current_setpoint_A = 0;\nif (V_batt > 0) {\n    battery_current_setpoint_A = (battery_power_setpoint_kW * 1000) / V_batt;\n}\n\n// Modes for frontend display\nlet grid_mode = \"Idle\";\nif (grid_exchange_setpoint_kW > 0) grid_mode = \"Export\";\nelse if (grid_exchange_setpoint_kW < 0) grid_mode = \"Import\";\n\nlet battery_mode = \"Idle\";\nif (battery_power_setpoint_kW > 0) battery_mode = \"Charge\";\nelse if (battery_power_setpoint_kW < 0) battery_mode = \"Discharge\";\n\nlet pv_mode = \"Normal\";\nif (existing_PV_limit_kW !== null) pv_mode = \"Curtail\";\n\n// -----------------------------\n// 4) ADD SETPOINTS BACK TO last_command\n// -----------------------------\ncmd.Set = {\n    ...set,\n\n    // Keep your old names so your existing flows still work\n    Export_kW: round3(existing_Export_kW),\n    Batt_kW: round3(existing_Batt_kW),\n    PV_limit_kW: existing_PV_limit_kW,\n\n    // New calculated setpoints for frontend / report / debugging\n    Grid_exchange_setpoint_kW: round3(grid_exchange_setpoint_kW),\n    Grid_mode: grid_mode,\n\n    Battery_power_setpoint_kW: round3(battery_power_setpoint_kW),\n    Battery_current_setpoint_A: round3(battery_current_setpoint_A),\n    Battery_mode: battery_mode,\n\n    PV_mode: pv_mode\n};\n\ncmd.Calculated_Setpoints = {\n    ts: Date.now(),\n    State: cmd.State || \"Unknown\",\n\n    inputs: {\n        pv_kW: round3(pv_kW),\n        load_kW: round3(load_kW),\n        p_excess_kW: round3(p_excess_kW),\n        soc_pct: round3(soc_pct),\n        V_batt: round3(V_batt),\n        battChgMax_kW: round3(battChgMax_kW),\n        battDisMax_kW: round3(battDisMax_kW),\n        exportCap_kW: round3(exportCap_kW),\n        importCap_kW: round3(importCap_kW)\n    },\n\n    setpoints: {\n        grid_exchange_kW: round3(grid_exchange_setpoint_kW),\n        grid_mode,\n        battery_power_kW: round3(battery_power_setpoint_kW),\n        battery_current_A: round3(battery_current_setpoint_A),\n        battery_mode,\n        pv_limit_kW: existing_PV_limit_kW,\n        pv_mode,\n        gen_on: !!set.Gen_on,\n        gen_kW_target: round3(set.Gen_kW_target)\n    },\n\n    meaning: {\n        grid_exchange_kW: \"+ export to grid/EDL, - import from grid/EDL, 0 no exchange\",\n        battery_power_kW: \"+ charge battery, - discharge battery, 0 idle\",\n        battery_current_A: \"+ charge current, - discharge current\",\n        pv_limit_kW: \"maximum PV production allowed when curtailment is active\"\n    }\n};\n\n// Save updated command globally\nglobal.set(\"last_command\", cmd);\n\n// -----------------------------\n// 5) BUILD MQTT PAYLOAD FOR FRONTEND\n// -----------------------------\nmsg.topic = \"ems/setpoints\";\nmsg.payload = {\n    timestamp: Date.now(),\n    State: cmd.State || \"Unknown\",\n    setpoints: cmd.Calculated_Setpoints.setpoints,\n    inputs: cmd.Calculated_Setpoints.inputs,\n    meaning: cmd.Calculated_Setpoints.meaning\n};\n\nnode.status({\n    fill: \"green\",\n    shape: \"dot\",\n    text: `${cmd.State || \"Unknown\"} | Grid ${round3(grid_exchange_setpoint_kW)}kW | Batt ${round3(battery_power_setpoint_kW)}kW`\n});\n\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 750,
+        "y": 120,
+        "wires": [
+            [
+                "9be47d61a31bbab0",
+                "2b7dbbd5217540b4"
+            ]
+        ]
+    },
+    {
+        "id": "9be47d61a31bbab0",
+        "type": "mqtt out",
+        "z": "6a258f05d8f0216a",
+        "name": "Publish frontend setpoints",
+        "topic": "",
+        "qos": "0",
+        "retain": "true",
+        "respTopic": "",
+        "contentType": "application/json",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "7cef0d487c52c318",
+        "x": 1080,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "2b7dbbd5217540b4",
+        "type": "debug",
+        "z": "6a258f05d8f0216a",
+        "name": "EMS setpoints published",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload.State",
+        "statusType": "msg",
+        "x": 1090,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "73833572fd608653",
+        "type": "tab",
+        "label": "DISCHARGE Battery - 3 Phase Cerbo",
+        "disabled": true,
+        "info": "\n"
+    },
+    {
+        "id": "322b014b4ccb8868",
+        "type": "inject",
+        "z": "73833572fd608653",
+        "d": true,
+        "name": "Run every 2s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "50c0bfc4d8466feb"
+            ]
+        ]
+    },
+    {
+        "id": "50c0bfc4d8466feb",
+        "type": "function",
+        "z": "73833572fd608653",
+        "d": true,
+        "name": "Read global.last_command",
+        "func": "const snap = global.get('last_command') || null;\nif (!snap) return null;\nmsg.payload = {...snap};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 100,
+        "wires": [
+            [
+                "685c816a7d3e33f8"
+            ]
+        ]
+    },
+    {
+        "id": "685c816a7d3e33f8",
+        "type": "switch",
+        "z": "73833572fd608653",
+        "d": true,
+        "name": "Run only in required state",
+        "property": "payload.State",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^(Discharge)$",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 610,
+        "y": 60,
+        "wires": [
+            [
+                "548f9e6c4a7ed90d"
+            ]
+        ]
+    },
+    {
+        "id": "548f9e6c4a7ed90d",
+        "type": "function",
+        "z": "73833572fd608653",
+        "d": true,
+        "name": "Build 3-phase Cerbo command",
+        "func": "const cmd = msg.payload || {};\nconst set = cmd.Set || {};\nconst state = String(cmd.State || \"\");\nconst allowed = [\"Discharge\"];\nif (!allowed.includes(state)) return null;\n\nconst total_kW = Number(Number(set.Batt_kW || 0));\nif (!Number.isFinite(total_kW)) return null;\n\nconst perPhaseW = Math.round((total_kW * 1000) / 3);\nif (perPhaseW < -32768 || perPhaseW > 32767) {\n    node.error(\"Per-phase setpoint is outside INT16 range\", msg);\n    return null;\n}\nfunction enc(v) { return v < 0 ? 65536 + v : v; }\n\nconst VEBUS_ID = 227;\nmsg.payload = [\n    {value: enc(perPhaseW), fc: 6, unitid: VEBUS_ID, address: 37, quantity: 1},\n    {value: enc(perPhaseW), fc: 6, unitid: VEBUS_ID, address: 40, quantity: 1},\n    {value: enc(perPhaseW), fc: 6, unitid: VEBUS_ID, address: 41, quantity: 1}\n];\nmsg.command = {\n    flow: \"DISCHARGE Battery - 3 Phase Cerbo\",\n    state,\n    total_kW,\n    perPhaseW,\n    registers: {37: perPhaseW, 40: perPhaseW, 41: perPhaseW},\n    modbus_values: [enc(perPhaseW), enc(perPhaseW), enc(perPhaseW)]\n};\nnode.status({fill:\"green\",shape:\"dot\",text:`DISCHARGE Battery - 3 Phase Cerbo: ${total_kW.toFixed(2)} kW total | ${perPhaseW} W/phase`});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 100,
+        "wires": [
+            [
+                "3e41816ca3c0e35f",
+                "269995f8c63bd41a"
+            ]
+        ]
+    },
+    {
+        "id": "3e41816ca3c0e35f",
+        "type": "modbus-flex-write",
+        "z": "73833572fd608653",
+        "d": true,
+        "name": "Write Cerbo L1/L2/L3",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "9f398c0c56c93f31",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1110,
+        "y": 80,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "269995f8c63bd41a",
+        "type": "debug",
+        "z": "73833572fd608653",
+        "d": true,
+        "name": "Cerbo command",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "command",
+        "targetType": "msg",
+        "x": 1110,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "b7caa570dd620da3",
+        "type": "tab",
+        "label": "CHARGE Battery - 3 Phase Cerbo",
+        "disabled": true,
+        "info": ""
+    },
+    {
+        "id": "82e9530ec975050d",
+        "type": "inject",
+        "z": "b7caa570dd620da3",
+        "d": true,
+        "name": "Run every 2s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "2a28eabe26958192"
+            ]
+        ]
+    },
+    {
+        "id": "2a28eabe26958192",
+        "type": "function",
+        "z": "b7caa570dd620da3",
+        "d": true,
+        "name": "Read global.last_command",
+        "func": "const snap = global.get('last_command') || null;\nif (!snap) return null;\nmsg.payload = {...snap};\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 100,
+        "wires": [
+            [
+                "fee1c6fadc7032d5"
+            ]
+        ]
+    },
+    {
+        "id": "fee1c6fadc7032d5",
+        "type": "switch",
+        "z": "b7caa570dd620da3",
+        "d": true,
+        "name": "Run only in required state",
+        "property": "payload.State",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "regex",
+                "v": "^(Charge|Charge\\+Export|Generator\\+Charge)$",
+                "vt": "str"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 1,
+        "x": 610,
+        "y": 160,
+        "wires": [
+            [
+                "d3e061a7dc255980"
+            ]
+        ]
+    },
+    {
+        "id": "d3e061a7dc255980",
+        "type": "function",
+        "z": "b7caa570dd620da3",
+        "d": true,
+        "name": "Build 3-phase Cerbo command",
+        "func": "const cmd = msg.payload || {};\nconst set = cmd.Set || {};\nconst state = String(cmd.State || \"\");\nconst allowed = [\"Charge\", \"Charge+Export\", \"Charge+Curtail\", \"Generator+Charge\"];\nif (!allowed.includes(state)) return null;\n\nconst total_kW = Number(Number(set.Batt_kW || 0));\nif (!Number.isFinite(total_kW)) return null;\n\nconst perPhaseW = Math.round((total_kW * 1000) / 3);\nif (perPhaseW < -32768 || perPhaseW > 32767) {\n    node.error(\"Per-phase setpoint is outside INT16 range\", msg);\n    return null;\n}\nfunction enc(v) { return v < 0 ? 65536 + v : v; }\n\nconst VEBUS_ID = 227;\nmsg.payload = [\n    {value: enc(perPhaseW), fc: 6, unitid: VEBUS_ID, address: 37, quantity: 1},\n    {value: enc(perPhaseW), fc: 6, unitid: VEBUS_ID, address: 40, quantity: 1},\n    {value: enc(perPhaseW), fc: 6, unitid: VEBUS_ID, address: 41, quantity: 1}\n];\nmsg.command = {\n    flow: \"CHARGE Battery - 3 Phase Cerbo\",\n    state,\n    total_kW,\n    perPhaseW,\n    registers: {37: perPhaseW, 40: perPhaseW, 41: perPhaseW},\n    modbus_values: [enc(perPhaseW), enc(perPhaseW), enc(perPhaseW)]\n};\nnode.status({fill:\"green\",shape:\"dot\",text:`CHARGE Battery - 3 Phase Cerbo: ${total_kW.toFixed(2)} kW total | ${perPhaseW} W/phase`});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 850,
+        "y": 100,
+        "wires": [
+            [
+                "169b61014196102d",
+                "51c69d18f53abba8"
+            ]
+        ]
+    },
+    {
+        "id": "169b61014196102d",
+        "type": "modbus-flex-write",
+        "z": "b7caa570dd620da3",
+        "d": true,
+        "name": "Write Cerbo L1/L2/L3",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "9f398c0c56c93f31",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1110,
+        "y": 80,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "51c69d18f53abba8",
+        "type": "debug",
+        "z": "b7caa570dd620da3",
+        "d": true,
+        "name": "Cerbo command",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "command",
+        "targetType": "msg",
+        "x": 1110,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "a03070cad9e48a36",
+        "type": "tab",
+        "label": "IMPORT - UseEDL -> Cerbo (Battery 0)",
+        "disabled": true,
+        "info": ""
+    },
+    {
+        "id": "a74a730173702e23",
+        "type": "inject",
+        "z": "a03070cad9e48a36",
+        "d": true,
+        "name": "Check state every 2s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 100,
+        "y": 100,
+        "wires": [
+            [
+                "9a2e461f8adf9a9e"
+            ]
+        ]
+    },
+    {
+        "id": "9a2e461f8adf9a9e",
+        "type": "function",
+        "z": "a03070cad9e48a36",
+        "d": true,
+        "name": "Read global.last_command",
+        "func": "const c=global.get('last_command'); if(!c)return null; msg.payload=c; return msg;",
+        "outputs": 1,
+        "x": 350,
+        "y": 100,
+        "wires": [
+            [
+                "a9c4392777c4e3b7"
+            ]
+        ]
+    },
+    {
+        "id": "a9c4392777c4e3b7",
+        "type": "function",
+        "z": "a03070cad9e48a36",
+        "d": true,
+        "name": "State gate + L1 zero",
+        "func": "const cmd = global.get(\"last_command\") || {};\nconst state = String(cmd.State || \"\");\nconst allowed = [\"UseEDL\", \"Import\"];\nif (!allowed.includes(state)) return null;\n\nmsg.export_control = {\n  state,\n  Export_kW: Number((cmd.Set || {}).Export_kW) || 0,\n  Batt_kW: Number((cmd.Set || {}).Batt_kW) || 0,\n  action: \"IMPORT\",\n  explicitBatteryCommand_kW: 0\n};\nmsg.payload = {value:0, fc:6, unitid:227, address:37, quantity:1};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 610,
+        "y": 100,
+        "wires": [
+            [
+                "ea8ae53f19e20445"
+            ]
+        ]
+    },
+    {
+        "id": "ea8ae53f19e20445",
+        "type": "modbus-flex-write",
+        "z": "a03070cad9e48a36",
+        "d": true,
+        "name": "CERBO L1 Reg 37 = 0 W",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "42f0a590961daf84",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 830,
+        "y": 200,
+        "wires": [
+            [
+                "cd5ede6c4d3ee9bd"
+            ],
+            [
+                "6ae727b58e7568ed"
+            ]
+        ]
+    },
+    {
+        "id": "cd5ede6c4d3ee9bd",
+        "type": "function",
+        "z": "a03070cad9e48a36",
+        "d": true,
+        "name": "Prepare L2 Reg 40 = 0 W",
+        "func": "msg.payload={value:0,fc:6,unitid:227,address:40,quantity:1}; return msg;",
+        "outputs": 1,
+        "x": 990,
+        "y": 100,
+        "wires": [
+            [
+                "2fde0aa8a48f3598"
+            ]
+        ]
+    },
+    {
+        "id": "978b04c8e9e56d6a",
+        "type": "function",
+        "z": "a03070cad9e48a36",
+        "d": true,
+        "name": "Prepare L3 Reg 41 = 0 W",
+        "func": "msg.payload={value:0,fc:6,unitid:227,address:41,quantity:1}; return msg;",
+        "outputs": 1,
+        "x": 1510,
+        "y": 40,
+        "wires": [
+            [
+                "c90aae9d626da4e3"
+            ]
+        ]
+    },
+    {
+        "id": "6ae727b58e7568ed",
+        "type": "debug",
+        "z": "a03070cad9e48a36",
+        "d": true,
+        "name": "Cerbo result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 1610,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "c90aae9d626da4e3",
+        "type": "modbus-flex-write",
+        "z": "a03070cad9e48a36",
+        "d": true,
+        "name": "CERBO L3 Reg 41 = 0 W",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "42f0a590961daf84",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1710,
+        "y": 80,
+        "wires": [
+            [
+                "6ae727b58e7568ed"
+            ],
+            [
+                "6ae727b58e7568ed"
+            ]
+        ]
+    },
+    {
+        "id": "2fde0aa8a48f3598",
+        "type": "modbus-flex-write",
+        "z": "a03070cad9e48a36",
+        "d": true,
+        "name": "CERBO L2 Reg 40 = 0 W",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "42f0a590961daf84",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1210,
+        "y": 60,
+        "wires": [
+            [
+                "978b04c8e9e56d6a"
+            ],
+            [
+                "6ae727b58e7568ed"
+            ]
+        ]
+    },
+    {
+        "id": "edafd2694bcb61c0",
+        "type": "tab",
+        "label": "EXPORT -> Cerbo (Battery 0)",
+        "disabled": true,
+        "info": ""
+    },
+    {
+        "id": "6fb5c1438106a062",
+        "type": "inject",
+        "z": "edafd2694bcb61c0",
+        "d": true,
+        "name": "Check state every 2s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "once": true,
+        "onceDelay": "1",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 130,
+        "y": 100,
+        "wires": [
+            [
+                "2fd728557e62ada6"
+            ]
+        ]
+    },
+    {
+        "id": "2fd728557e62ada6",
+        "type": "function",
+        "z": "edafd2694bcb61c0",
+        "d": true,
+        "name": "Read global.last_command",
+        "func": "const c=global.get('last_command'); if(!c)return null; msg.payload=c; return msg;",
+        "outputs": 1,
+        "x": 380,
+        "y": 120,
+        "wires": [
+            [
+                "ccd001973584b8c4"
+            ]
+        ]
+    },
+    {
+        "id": "ccd001973584b8c4",
+        "type": "function",
+        "z": "edafd2694bcb61c0",
+        "d": true,
+        "name": "State gate + L1 zero",
+        "func": "const cmd = global.get(\"last_command\") || {};\nconst state = String(cmd.State || \"\");\nconst allowed = [\"Export\", \"Charge+Export\"];\nif (!allowed.includes(state)) return null;\n\nmsg.export_control = {\n  state,\n  Export_kW: Number((cmd.Set || {}).Export_kW) || 0,\n  Batt_kW: Number((cmd.Set || {}).Batt_kW) || 0,\n  action: \"EXPORT\",\n  explicitBatteryCommand_kW: 0\n};\nmsg.payload = {value:0, fc:6, unitid:227, address:37, quantity:1};\nreturn msg;",
+        "outputs": 1,
+        "x": 610,
+        "y": 100,
+        "wires": [
+            [
+                "411ba14d4d9c7e1e"
+            ]
+        ]
+    },
+    {
+        "id": "411ba14d4d9c7e1e",
+        "type": "modbus-flex-write",
+        "z": "edafd2694bcb61c0",
+        "d": true,
+        "name": "CERBO L1 Reg 37 = 0 W",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "7a22c1c712663997",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 900,
+        "y": 100,
+        "wires": [
+            [
+                "d951870a3a0d3205"
+            ],
+            [
+                "858a5beef8ca9cb6"
+            ]
+        ]
+    },
+    {
+        "id": "d951870a3a0d3205",
+        "type": "function",
+        "z": "edafd2694bcb61c0",
+        "d": true,
+        "name": "Prepare L2 Reg 40 = 0 W",
+        "func": "msg.payload={value:0,fc:6,unitid:227,address:40,quantity:1}; return msg;",
+        "outputs": 1,
+        "x": 1160,
+        "y": 100,
+        "wires": [
+            [
+                "fa5eee62efacaa1e"
+            ]
+        ]
+    },
+    {
+        "id": "b61895923653ff66",
+        "type": "function",
+        "z": "edafd2694bcb61c0",
+        "d": true,
+        "name": "Prepare L3 Reg 41 = 0 W",
+        "func": "msg.payload={value:0,fc:6,unitid:227,address:41,quantity:1}; return msg;",
+        "outputs": 1,
+        "x": 1400,
+        "y": 100,
+        "wires": [
+            [
+                "a903e94745d7638b"
+            ]
+        ]
+    },
+    {
+        "id": "858a5beef8ca9cb6",
+        "type": "debug",
+        "z": "edafd2694bcb61c0",
+        "d": true,
+        "name": "Cerbo result",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "true",
+        "targetType": "full",
+        "x": 1610,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "a903e94745d7638b",
+        "type": "modbus-flex-write",
+        "z": "edafd2694bcb61c0",
+        "d": true,
+        "name": "CERBO L3 Reg 41 = 0 W",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "7a22c1c712663997",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1620,
+        "y": 100,
+        "wires": [
+            [
+                "858a5beef8ca9cb6"
+            ],
+            [
+                "858a5beef8ca9cb6"
+            ]
+        ]
+    },
+    {
+        "id": "fa5eee62efacaa1e",
+        "type": "modbus-flex-write",
+        "z": "edafd2694bcb61c0",
+        "d": true,
+        "name": "CERBO L2 Reg 40 = 0 W",
+        "showStatusActivities": true,
+        "showErrors": true,
+        "showWarnings": true,
+        "server": "7a22c1c712663997",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 1380,
+        "y": 100,
+        "wires": [
+            [
+                "b61895923653ff66"
+            ],
+            [
+                "858a5beef8ca9cb6"
+            ]
+        ]
+    },
+    {
+        "id": "f1aa81612120fc04",
+        "type": "tab",
+        "label": "SITE Decision Audit (NO ACTUATION)",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "df702c8d0a2dbbb4",
+        "type": "inject",
+        "z": "f1aa81612120fc04",
+        "name": "Audit every 1s",
+        "props": [
+            {
+                "p": "payload"
+            },
+            {
+                "p": "topic",
+                "vt": "str"
+            }
+        ],
+        "repeat": "1",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 1,
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "90664b396af94d20"
+            ]
+        ]
+    },
+    {
+        "id": "90664b396af94d20",
+        "type": "function",
+        "z": "f1aa81612120fc04",
+        "name": "Read command + telemetry",
+        "func": "const c=global.get(\"last_command\"); if(!c)return null; msg.payload={command:c,telemetry:global.get(\"telemetry\")||{},site_config:global.get(\"site_config\")||{}}; return msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 390,
+        "y": 120,
+        "wires": [
+            [
+                "26e9339955a90445"
+            ]
+        ]
+    },
+    {
+        "id": "26e9339955a90445",
+        "type": "function",
+        "z": "f1aa81612120fc04",
+        "name": "Audit high-level EMS decision only",
+        "func": "const p=msg.payload||{};\nconst cmd=p.command||{};\nconst set=cmd.Set||{};\nconst prot=cmd.SiteProtection||{};\nconst telem=p.telemetry||{};\n\nmsg.topic=\"ems/site_audit\";\nmsg.payload={\n    timestamp:Date.now(),\n    State:cmd.State||\"Unknown\",\n    requested_high_level:{\n        Export_kW:Number.isFinite(Number(set.Export_kW))?Number(set.Export_kW):0,\n        Batt_kW:Number.isFinite(Number(set.Batt_kW))?Number(set.Batt_kW):0,\n        PV_limit_kW:(set.PV_limit_kW===null||set.PV_limit_kW===undefined)?null:Number(set.PV_limit_kW),\n        Gen_on:set.Gen_on===true\n    },\n    SiteProtection:prot,\n    input_health:{\n        PV_updated_at:telem.PV?.updated_at||null,\n        Load_updated_at:telem.Load?.updated_at||null,\n        Batt_updated_at:telem.Batt?.updated_at||null,\n        Site_updated_at:telem.Site?.updated_at||null\n    },\n    note:\"Read-only staging output. This flow does not produce device/register commands.\"\n};\nglobal.set(\"site_audit_output\",msg.payload);\nnode.status({fill:prot.voltageBlocked?\"red\":\"blue\",shape:\"dot\",text:`AUDIT ${msg.payload.State}`});\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 700,
+        "y": 120,
+        "wires": [
+            [
+                "72e3ddef427eba1d",
+                "c86981a193f11636"
+            ]
+        ]
+    },
+    {
+        "id": "72e3ddef427eba1d",
+        "type": "debug",
+        "z": "f1aa81612120fc04",
+        "name": "SITE DRY RUN OUTPUT",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1040,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "c86981a193f11636",
+        "type": "mqtt out",
+        "z": "f1aa81612120fc04",
+        "name": "Publish read-only audit",
+        "topic": "ems/site_audit",
+        "qos": "",
+        "retain": "",
+        "respTopic": "",
+        "contentType": "",
+        "userProps": "",
+        "correl": "",
+        "expiry": "",
+        "broker": "113256cc0e513b0e",
+        "x": 1030,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "98073aa25f85bdb0",
+        "type": "modbus-client",
+        "name": "goodweserver",
+        "clienttype": "simpleser",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "127.0.0.1",
+        "tcpPort": 502,
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB0",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 247,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "9f398c0c56c93f31",
+        "type": "modbus-client",
+        "name": "Cerbo GX ModbusTCP",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.90",
+        "tcpPort": "502",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB0",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": "9600",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 100,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": false
+    },
+    {
+        "id": "f0be5ade71c9d71a",
+        "type": "modbus-client",
+        "name": "Cerbo GX ModbusTCP",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.90",
+        "tcpPort": "502",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB0",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": "9600",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 100,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": false
+    },
+    {
+        "id": "7fdf9ab2099271c5",
+        "type": "modbus-client",
+        "name": "cerboserver (bridge copy)",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.90",
+        "tcpPort": 502,
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "365ec1343d788f7f",
+        "type": "modbus-client",
+        "name": "cerboserver",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.90",
+        "tcpPort": 502,
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": 9600,
+        "serialDatabits": 8,
+        "serialStopbits": 1,
+        "serialParity": "none",
+        "serialConnectionDelay": 100,
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": 1,
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": true
+    },
+    {
+        "id": "113256cc0e513b0e",
+        "type": "mqtt-broker",
+        "name": "Local Mosquitto",
+        "broker": "127.0.0.1",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "broker_ems_backend_subs_v1",
+        "type": "mqtt-broker",
+        "name": "Local Mosquitto",
+        "broker": "127.0.0.1",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": ""
+    },
+    {
+        "id": "7cef0d487c52c318",
+        "type": "mqtt-broker",
+        "name": "Local Mosquitto",
+        "broker": "127.0.0.1",
+        "port": "1883",
+        "clientid": "",
+        "autoConnect": true,
+        "usetls": false,
+        "protocolVersion": "4",
+        "keepalive": "60",
+        "cleansession": true,
+        "autoUnsubscribe": true,
+        "birthTopic": "",
+        "birthQos": "0",
+        "birthRetain": "false",
+        "birthPayload": "",
+        "birthMsg": {},
+        "closeTopic": "",
+        "closeQos": "0",
+        "closeRetain": "false",
+        "closePayload": "",
+        "closeMsg": {},
+        "willTopic": "",
+        "willQos": "0",
+        "willRetain": "false",
+        "willPayload": "",
+        "willMsg": {},
+        "userProps": "",
+        "sessionExpiry": ""
+    },
+    {
+        "id": "42f0a590961daf84",
+        "type": "modbus-client",
+        "name": "Cerbo GX Modbus TCP",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.90",
+        "tcpPort": "502",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB0",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": "9600",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": "227",
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": false
+    },
+    {
+        "id": "7a22c1c712663997",
+        "type": "modbus-client",
+        "name": "Cerbo GX Modbus TCP",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "192.168.1.90",
+        "tcpPort": "502",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB0",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": "9600",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": "227",
+        "commandDelay": 1,
+        "clientTimeout": 1000,
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": 2000,
+        "parallelUnitIdsAllowed": true,
+        "showErrors": false,
+        "showWarnings": true,
+        "showLogs": false
+    },
+    {
+        "id": "0c7b498cd93b52b0",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus": "5.45.2"
+        }
+    }
+]
